@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It's just me who I choose to be.</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --ink: #1a1916;
+  --ink2: #4a4840;
+  --ink3: #9a9890;
+  --paper: #f7f5f0;
+  --paper2: #efece5;
+  --paper3: #e8e4db;
+  --rule: #dddad2;
+  --acc: #2b4a8a;
+  --acc-light: #e8edf5;
+  --red: #8a2b2b;
+  --green: #2b6b3a;
+  --amber: #7a5a10;
+  --amber-light: #f5f0e0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--rule); }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(247,245,240,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 48px;
+}
+.nav-logo {
+  font-family: 'EB Garamond', serif;
+  font-size: 17px;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 12px;
+  color: var(--ink3);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+/* ── CONTAINER ── */
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
+
+/* ── HERO ── */
+.hero {
+  padding: 5rem 0 4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-kicker {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 1.5rem;
+}
+.hero-h {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+.hero-h em {
+  font-style: italic;
+  color: var(--acc);
+}
+.target {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--amber-light);
+  border: 1px solid rgba(122,90,16,0.2);
+  border-radius: 4px;
+  padding: 7px 13px;
+  margin-bottom: 1.5rem;
+}
+.target-text {
+  font-size: 12px;
+  color: var(--amber);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.hero-p {
+  font-size: 15px;
+  color: var(--ink2);
+  max-width: 480px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+.hero-p strong { color: var(--ink); font-weight: 500; }
+
+.stats-row {
+  display: flex; gap: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 480px;
+  background: var(--paper2);
+}
+.stat {
+  flex: 1;
+  padding: 14px 16px;
+  border-right: 1px solid var(--rule);
+}
+.stat:last-child { border-right: none; }
+.stat-l { font-size: 10px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.stat-v { font-size: 22px; font-family: 'EB Garamond', serif; color: var(--ink); font-weight: 500; }
+
+.alarm {
+  margin-top: 2rem;
+  padding: 14px 18px;
+  border-left: 2px solid var(--red);
+  background: rgba(138,43,43,0.04);
+}
+.alarm p { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+.alarm p strong { color: var(--red); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 3.5rem 0; border-bottom: 1px solid var(--rule); }
+.sec-label {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 5px;
+}
+.sec-h {
+  font-family: 'EB Garamond', serif;
+  font-size: 30px; font-weight: 400;
+  color: var(--ink); margin-bottom: 6px;
+}
+.sec-p {
+  font-size: 13px; color: var(--ink2);
+  max-width: 480px; line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+/* ── DIVIDER ── */
+.rule { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+/* ── SCHEDULE ROW ── */
+.daily-stats {
+  display: flex; gap: 0;
+  border: 1px solid var(--rule); border-radius: 8px;
+  overflow: hidden; background: var(--paper2);
+  margin-bottom: 2rem;
+}
+.ds-item {
+  flex: 1; padding: 12px 10px; border-right: 1px solid var(--rule);
+  text-align: center;
+}
+.ds-item:last-child { border-right: none; }
+.ds-n { font-family: 'EB Garamond', serif; font-size: 18px; color: var(--ink); margin-bottom: 3px; }
+.ds-l { font-size: 10px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.3; }
+
+.sched { display: flex; flex-direction: column; }
+.srow {
+  display: grid;
+  grid-template-columns: 90px 64px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 13px 0;
+  transition: background 0.1s;
+  align-items: start;
+}
+.srow:first-child { border-top: 1px solid var(--rule); }
+.srow:hover { background: var(--paper2); margin: 0 -1.5rem; padding: 13px 1.5rem; border-radius: 0; }
+.srow-time {
+  font-size: 11px; color: var(--ink3);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  padding-top: 3px;
+  padding-right: 8px;
+  white-space: nowrap;
+}
+.srow-badge { padding-top: 2px; padding-right: 8px; }
+.tag {
+  display: inline-block;
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 3px;
+  white-space: nowrap;
+}
+.t-phy { background: #e8edf5; color: var(--acc); }
+.t-che { background: #e5f2ea; color: var(--green); }
+.t-mat { background: #f5f0e0; color: var(--amber); }
+.t-rev { background: var(--paper3); color: var(--ink3); }
+.t-mock { background: rgba(138,43,43,0.08); color: var(--red); }
+.t-lec { background: #edf2f5; color: #2b5a7a; }
+.t-rest { background: #f2edf5; color: #5a2b7a; }
+.srow-content {}
+.srow-t { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 3px; line-height: 1.4; }
+.srow-d { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+.srow-note { font-size: 11px; color: var(--ink3); margin-top: 5px; font-style: italic; line-height: 1.5; }
+
+/* ── TABS ── */
+.tabs { display: flex; gap: 4px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tb {
+  font-size: 12px; font-weight: 500;
+  padding: 5px 13px; border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: transparent; color: var(--ink2);
+  cursor: pointer; transition: all 0.12s;
+  font-family: 'Inter', sans-serif;
+}
+.tb:hover { border-color: var(--ink3); color: var(--ink); }
+.tb.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.dp { display: none; }
+.dp.on { display: flex; flex-direction: column; }
+
+/* ── PHASE CARDS ── */
+.phase {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 10px;
+  background: var(--paper2);
+}
+.phase-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
+.phase-name { font-family: 'EB Garamond', serif; font-size: 20px; color: var(--ink); }
+.phase-month { font-size: 11px; color: var(--ink3); }
+.phase-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 10px; }
+.phase-sub {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+.ps-name { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink3); margin-bottom: 5px; }
+.ps-list { font-size: 11px; color: var(--ink2); line-height: 1.6; }
+.phase-goal { font-size: 12px; color: var(--ink2); line-height: 1.6; padding-top: 10px; border-top: 1px solid var(--rule); }
+.phase-goal em { color: var(--acc); font-style: normal; font-weight: 500; }
+
+/* ── SUBJECTS ── */
+.subj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.subj-card { border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem; background: var(--paper2); }
+.subj-name { font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 2px; display: flex; align-items: center; gap: 6px; }
+.subj-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.subj-label { font-size: 10px; color: var(--ink3); margin-bottom: 10px; }
+.subj-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.subj-list li { font-size: 11px; color: var(--ink2); padding-left: 12px; position: relative; line-height: 1.45; }
+.subj-list li::before { content: '→'; position: absolute; left: 0; color: var(--ink3); font-size: 10px; }
+
+/* ── PRIORITY LIST ── */
+.pr-subject { margin-bottom: 2.5rem; }
+.pr-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.pr-name { font-family: 'EB Garamond', serif; font-size: 22px; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.pr-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.pr-meta { font-size: 11px; color: var(--ink3); }
+.pr-tier { margin-top: 1.25rem; }
+.pr-tier-label { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 8px; }
+.pr-row {
+  display: grid; grid-template-columns: 22px 1fr auto;
+  gap: 10px; align-items: center;
+  padding: 9px 0; border-bottom: 1px solid var(--rule);
+}
+.pr-row:last-child { border-bottom: none; }
+.pr-rank { font-size: 11px; color: var(--ink3); font-variant-numeric: tabular-nums; }
+.pr-chap { font-size: 13px; color: var(--ink); line-height: 1.4; }
+.pr-chap .cls { font-size: 10px; color: var(--ink3); font-weight: 400; }
+.pr-tag { font-size: 9px; font-weight: 500; letter-spacing: 0.03em; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
+.tag-must { background: rgba(138,43,43,0.1); color: var(--red); }
+.tag-high { background: var(--amber-light); color: var(--amber); }
+.tag-med { background: #edf2f5; color: #2b5a7a; }
+.tag-light { background: var(--paper3); color: var(--ink3); }
+.pr-note {
+  font-size: 12px; color: var(--ink2); line-height: 1.6;
+  background: var(--paper2); border-left: 2px solid var(--acc);
+  padding: 10px 14px; margin-top: 12px;
+}
+.pr-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 2rem; }
+.pr-leg-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink2); }
+
+/* ── RULES ── */
+.rule-list { list-style: none; }
+.rule-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 14px 0; border-bottom: 1px solid var(--rule);
+}
+.rule-item:first-child { border-top: 1px solid var(--rule); }
+.rule-n { font-size: 11px; color: var(--ink3); width: 20px; flex-shrink: 0; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.rule-body {}
+.rule-t { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+.rule-d { font-size: 12px; color: var(--ink2); line-height: 1.65; }
+
+/* ── RITUAL ── */
+.ritual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ritual-card { background: var(--paper2); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; }
+.ritual-t { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc); margin-bottom: 5px; }
+.ritual-n { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.ritual-d { font-size: 11px; color: var(--ink2); line-height: 1.55; }
+.ritual-o { font-size: 10px; color: var(--ink3); margin-top: 5px; font-style: italic; }
+
+/* ── TRACKER ── */
+.tracker-row { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; margin-bottom: 10px; }
+.tday {
+  background: var(--paper2); border: 1px solid var(--rule);
+  border-radius: 4px; padding: 10px 4px; text-align: center;
+  cursor: pointer; transition: all 0.12s; user-select: none;
+}
+.tday:hover { border-color: var(--ink3); }
+.tday.done { background: var(--acc-light); border-color: var(--acc); }
+.tday-n { font-size: 9px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+.tday-v { font-size: 14px; color: var(--ink2); font-family: 'EB Garamond', serif; }
+.tday.done .tday-v { color: var(--acc); }
+.tracker-meta { font-size: 11px; color: var(--ink3); }
+.tracker-reset { font-size: 11px; color: var(--ink3); text-decoration: underline; cursor: pointer; margin-left: 12px; }
+.tracker-reset:hover { color: var(--ink2); }
+
+/* ── QUOTE ── */
+.quote-wrap { padding: 3rem 0; }
+.quote-line { width: 32px; height: 1px; background: var(--ink3); margin-bottom: 1.5rem; }
+.quote-t {
+  font-family: 'EB Garamond', serif;
+  font-size: 22px; font-style: italic;
+  color: var(--ink); line-height: 1.5;
+  margin-bottom: 8px;
+}
+.quote-s { font-size: 11px; color: var(--ink3); }
+
+/* ── ALONE SECTION ── */
+.alone-wrap {
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+.alone-t { font-family: 'EB Garamond', serif; font-size: 20px; color: var(--ink); margin-bottom: 10px; font-style: italic; }
+.alone-p { font-size: 13px; color: var(--ink2); line-height: 1.8; }
+.alone-p + .alone-p { margin-top: 10px; }
+
+/* ── TODAY BOX ── */
+.today-box {
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+.today-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 1rem; }
+.today-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+.today-item { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 12px; }
+.today-l { font-size: 10px; color: var(--ink3); margin-bottom: 3px; }
+.today-v { font-size: 16px; font-family: 'EB Garamond', serif; color: var(--ink); margin-bottom: 2px; }
+.today-sub { font-size: 10px; color: var(--ink3); }
+
+/* ── MEERUT ── */
+.env-card { border: 1px solid var(--rule); border-radius: 6px; padding: 1.25rem 1.5rem; margin-bottom: 10px; background: var(--paper2); }
+.env-t { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+.env-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.env-list li { font-size: 12px; color: var(--ink2); line-height: 1.6; padding-left: 14px; position: relative; }
+.env-list li::before { content: '·'; position: absolute; left: 0; color: var(--ink3); font-size: 18px; line-height: 1.1; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 3rem 0;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.footer-q { font-family: 'EB Garamond', serif; font-size: 20px; font-style: italic; color: var(--ink2); margin-bottom: 6px; }
+.footer-s { font-size: 11px; color: var(--ink3); }
+.footer-s span { color: var(--acc); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 620px) {
+  .stats-row { flex-wrap: wrap; }
+  .stat { min-width: 50%; }
+  .phase-grid, .subj-grid { grid-template-columns: 1fr; }
+  .ritual-grid { grid-template-columns: repeat(2,1fr); }
+  .today-grid { grid-template-columns: repeat(2,1fr); }
+  .tracker-row { grid-template-columns: repeat(4,1fr); }
+  nav .nav-links { display: none; }
+  .srow { grid-template-columns: 68px 56px 1fr; font-size: 12px; }
+}
+
+/* ── SIDEBAR APP SHELL ── */
+.app{display:flex;min-height:100vh;}
+.sidebar{
+  width:230px;flex-shrink:0;
+  border-right:1px solid var(--rule);
+  padding:1.75rem 1rem;
+  position:sticky;top:0;height:100vh;
+  overflow-y:auto;
+  display:flex;flex-direction:column;
+  background:var(--paper);
+}
+.sb-logo{font-family:'EB Garamond',serif;font-size:18px;color:var(--ink);padding:0 0.75rem;margin-bottom:3px;line-height:1.2;}
+.sb-tag{font-size:10px;color:var(--ink3);padding:0 0.75rem;margin-bottom:1.75rem;letter-spacing:0.04em;text-transform:uppercase;}
+.sb-group{margin-bottom:1.5rem;}
+.sb-group-label{font-size:9px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);padding:0 0.75rem;margin-bottom:6px;}
+.sb-item{
+  display:flex;align-items:center;gap:9px;
+  font-size:13px;color:var(--ink2);
+  padding:8px 0.75rem;border-radius:5px;
+  cursor:pointer;transition:all 0.12s;
+  text-decoration:none;border:none;background:none;width:100%;text-align:left;
+  font-family:'Inter',sans-serif;
+}
+.sb-item:hover{background:var(--paper2);color:var(--ink);}
+.sb-item.on{background:var(--ink);color:var(--paper);}
+.sb-num{font-size:10px;opacity:0.5;font-variant-numeric:tabular-nums;width:16px;flex-shrink:0;}
+.sb-foot{margin-top:auto;padding:1rem 0.75rem 0;border-top:1px solid var(--rule);font-size:10px;color:var(--ink3);line-height:1.7;font-style:italic;}
+
+.main{flex:1;min-width:0;overflow-y:auto;height:100vh;}
+.main-inner{max-width:720px;margin:0 auto;padding:0 2.5rem 5rem;}
+
+.page{display:none;padding-top:3rem;}
+.page.on{display:block;}
+
+/* CONTENT MAP */
+.map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:1.75rem;}
+.map-card{
+  border:1px solid var(--rule);border-radius:8px;
+  padding:1.1rem 1.25rem;cursor:pointer;
+  background:var(--paper2);transition:all 0.13s;
+}
+.map-card:hover{border-color:var(--ink3);background:var(--paper3);}
+.map-n{font-size:10px;color:var(--ink3);margin-bottom:6px;font-variant-numeric:tabular-nums;}
+.map-t{font-family:'EB Garamond',serif;font-size:18px;color:var(--ink);margin-bottom:4px;}
+.map-d{font-size:11px;color:var(--ink2);line-height:1.55;}
+
+/* SPIDER BLOCK */
+.spider-block{
+  background:var(--paper2);
+  border:1px solid var(--rule);
+  border-radius:8px;
+  padding:1.5rem;
+  margin:2rem 0;
+  position:relative;
+  overflow:hidden;
+}
+.spider-block::before{
+  content:'◈';
+  position:absolute;top:1rem;right:1.25rem;
+  font-size:28px;color:var(--rule);
+  pointer-events:none;
+}
+.spider-q{
+  font-family:'EB Garamond',serif;
+  font-size:19px;font-style:italic;
+  color:var(--ink);line-height:1.5;
+  margin-bottom:8px;
+}
+.spider-note{font-size:12px;color:var(--ink2);line-height:1.65;}
+
+/* DAILY STAT TICKER */
+.ticker{
+  display:flex;gap:0;
+  border:1px solid var(--rule);
+  border-radius:6px;overflow:hidden;
+  background:var(--paper2);
+  margin-bottom:2rem;
+}
+.tick{flex:1;padding:12px 14px;border-right:1px solid var(--rule);}
+.tick:last-child{border-right:none;}
+.tick-l{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;}
+.tick-v{font-size:19px;font-family:'EB Garamond',serif;color:var(--ink);}
+
+/* PHYSICS SPARK */
+.spark-box{
+  border-left:2px solid var(--acc);
+  padding:10px 16px;
+  background:var(--acc-light);
+  border-radius:0 6px 6px 0;
+  margin:1.5rem 0;
+  font-size:13px;color:var(--ink2);line-height:1.65;
+}
+.spark-box strong{color:var(--acc);font-weight:500;}
+
+/* NOBODY STORY BOX */
+.nobody-box{
+  background:var(--ink);color:var(--paper);
+  border-radius:8px;padding:1.5rem;
+  margin:2rem 0;
+}
+.nobody-q{font-family:'EB Garamond',serif;font-size:22px;font-style:italic;margin-bottom:10px;line-height:1.3;}
+.nobody-p{font-size:13px;color:rgba(237,236,229,0.7);line-height:1.75;}
+
+/* MOOD CHECK */
+.mood-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;}
+.mood-btn{
+  font-size:12px;padding:6px 14px;
+  border-radius:20px;border:1px solid var(--rule);
+  background:var(--paper2);color:var(--ink2);
+  cursor:pointer;transition:all 0.12s;
+  font-family:'Inter',sans-serif;
+}
+.mood-btn:hover{border-color:var(--ink3);color:var(--ink);}
+.mood-btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.mood-msg{font-size:13px;color:var(--ink2);line-height:1.7;min-height:60px;padding:12px 0;border-top:1px solid var(--rule);margin-top:4px;}
+
+/* DAY COUNTER */
+.daycounter{
+  background:var(--paper2);border:1px solid var(--rule);
+  border-radius:8px;padding:1.25rem 1.5rem;
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:1.5rem;
+}
+.dc-num{font-family:'EB Garamond',serif;font-size:52px;color:var(--ink);line-height:1;}
+.dc-text{}
+.dc-label{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;}
+.dc-sub{font-size:13px;color:var(--ink2);line-height:1.6;}
+
+/* mobile */
+.mobile-bar{display:none;}
+@media(max-width:860px){
+  .sidebar{display:none;}
+  .app{flex-direction:column;}
+  .main{height:auto;}
+  .mobile-bar{
+    display:flex;align-items:center;gap:10px;
+    position:sticky;top:0;z-index:60;
+    background:rgba(247,245,240,0.96);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+    padding:0 1.25rem;height:50px;
+  }
+  .mobile-bar select{
+    flex:1;font-size:13px;padding:6px 10px;
+    border:1px solid var(--rule);border-radius:5px;
+    background:var(--paper);color:var(--ink);
+    font-family:'Inter',sans-serif;
+  }
+  .main-inner{padding:0 1.25rem 3rem;}
+  .map-grid{grid-template-columns:1fr;}
+  .phase-grid,.subj-grid{grid-template-columns:1fr;}
+  .ritual-grid{grid-template-columns:repeat(2,1fr);}
+  .ticker{flex-wrap:wrap;}
+  .tick{min-width:50%;}
+  .pr-row{grid-template-columns:22px 1fr;}
+  .daily-stats{flex-wrap:wrap;}
+  .ds-item{min-width:33%;border-bottom:1px solid var(--rule);}
+  .pl-week-label{font-size:15px;}
+}
+
+
+/* ── PLANNER ── */
+.pl-timer-block{background:var(--paper2);border:1px solid var(--rule);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.pl-timer-display{font-family:'EB Garamond',serif;font-size:52px;color:var(--ink);letter-spacing:0.04em;line-height:1;font-variant-numeric:tabular-nums;}
+.pl-timer-display.running{color:var(--acc);}
+.pl-timer-input{width:100%;max-width:400px;font-size:14px;padding:10px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;outline:none;text-align:center;}
+.pl-timer-input:focus{border-color:var(--ink3);}
+.pl-timer-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+.pl-ttag{font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px;border:1px solid var(--rule);background:transparent;color:var(--ink3);cursor:pointer;font-family:'Inter',sans-serif;transition:all .12s;}
+.pl-ttag:hover{border-color:var(--ink3);color:var(--ink);}
+.pl-ttag.on{border-color:var(--ink);color:var(--ink);background:var(--paper3);}
+.pl-ttag.study.on{background:#e8edf5;color:#2b4a8a;border-color:#2b4a8a;}
+.pl-ttag.sleep.on{background:#f2edf5;color:#5a2b7a;border-color:#5a2b7a;}
+.pl-ttag.waste.on{background:#faeeda;color:#633806;border-color:#ba7517;}
+.pl-start-btn{font-size:15px;font-weight:500;padding:10px 40px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:'Inter',sans-serif;transition:all .12s;letter-spacing:0.02em;}
+.pl-start-btn:hover{opacity:.85;}
+.pl-start-btn.running{background:var(--red);border-color:var(--red);}
+
+.pl-log-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.pl-log-title{font-size:13px;font-weight:500;color:var(--ink);}
+.pl-log-date{font-size:11px;color:var(--ink3);}
+.pl-log-clear{font-size:11px;color:var(--ink3);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:underline;}
+.pl-log-clear:hover{color:var(--red);}
+.pl-log{display:flex;flex-direction:column;gap:3px;margin-bottom:1.5rem;min-height:40px;}
+.pl-log-empty{font-size:12px;color:var(--ink3);font-style:italic;padding:8px 0;}
+.pl-entry{display:grid;grid-template-columns:52px 52px 1fr auto;gap:8px;align-items:center;padding:9px 12px;background:var(--paper2);border:1px solid var(--rule);border-radius:6px;}
+.pl-entry-time{font-size:10px;color:var(--ink3);font-variant-numeric:tabular-nums;line-height:1.4;}
+.pl-entry-dur{font-size:11px;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums;}
+.pl-entry-label{font-size:13px;color:var(--ink);}
+.pl-entry-tag{font-size:9px;font-weight:600;padding:2px 7px;border-radius:20px;letter-spacing:0.04em;text-transform:uppercase;}
+.et-study{background:#e8edf5;color:#2b4a8a;}
+.et-sleep{background:#f2edf5;color:#5a2b7a;}
+.et-waste{background:#faeeda;color:#633806;}
+.et-other{background:var(--paper3);color:var(--ink3);}
+.pl-entry-del{background:none;border:none;color:var(--ink3);cursor:pointer;font-size:14px;padding:2px 4px;line-height:1;opacity:0.5;}
+.pl-entry-del:hover{opacity:1;color:var(--red);}
+
+.pl-week-row{display:flex;align-items:center;justify-content:space-between;margin:1.5rem 0 0.5rem;padding-top:1.5rem;border-top:1px solid var(--rule);}
+.pl-week-label{font-family:'EB Garamond',serif;font-size:17px;color:var(--ink);}
+.pl-nav{background:none;border:1px solid var(--rule);border-radius:5px;padding:4px 12px;font-size:13px;color:var(--ink2);cursor:pointer;font-family:'Inter',sans-serif;transition:all .12s;}
+.pl-nav:hover{background:var(--paper3);color:var(--ink);}
+
+/* analysis */
+.pl-analysis{background:var(--paper2);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:1.5rem;}
+.pl-analysis-head{padding:12px 16px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;}
+.pl-analysis-title{font-family:'EB Garamond',serif;font-size:17px;color:var(--ink);}
+.pl-analysis-sub{font-size:11px;color:var(--ink3);}
+.pl-analysis-body{padding:14px 16px;}
+.pl-bars{display:flex;flex-direction:column;gap:10px;}
+.pl-bar-row{display:flex;align-items:center;gap:10px;}
+.pl-bar-label{font-size:12px;color:var(--ink2);width:100px;flex-shrink:0;}
+.pl-bar-track{flex:1;background:var(--paper3);border-radius:20px;height:8px;overflow:hidden;}
+.pl-bar-fill{height:100%;border-radius:20px;transition:width 0.4s ease;}
+.pl-bar-val{font-size:11px;color:var(--ink3);width:44px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums;}
+.pl-analysis-note{font-size:12px;color:var(--ink2);margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);line-height:1.6;font-style:italic;}
+
+/* archive */
+.pl-archive-toggle{text-align:center;padding:12px 0;font-size:12px;color:var(--ink3);cursor:pointer;border-top:1px solid var(--rule);margin-top:0.5rem;transition:color .12s;}
+.pl-archive-toggle:hover{color:var(--ink2);}
+.pl-archive{margin-top:1rem;}
+.pl-arc-week{border:1px solid var(--rule);border-radius:8px;margin-bottom:8px;overflow:hidden;}
+.pl-arc-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--paper2);cursor:pointer;}
+.pl-arc-title{font-size:13px;font-weight:500;color:var(--ink);}
+.pl-arc-meta{font-size:11px;color:var(--ink3);}
+.pl-arc-body{display:none;padding:12px 14px;}
+.pl-arc-body.arc-open{display:block;}
+
+.pl-add-row{display:flex;gap:8px;margin-top:14px;align-items:center;}
+.pl-custom-time{font-size:13px;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper2);color:var(--ink);font-family:'Inter',sans-serif;width:100px;outline:none;}
+.pl-custom-time:focus{border-color:var(--ink3);}
+.pl-add-btn{font-size:13px;padding:9px 16px;border:1px solid var(--rule);border-radius:6px;background:var(--paper2);color:var(--ink2);cursor:pointer;font-family:'Inter',sans-serif;transition:all .12s;white-space:nowrap;}
+.pl-add-btn:hover{background:var(--paper3);color:var(--ink);}
+
+.pl-msg{font-size:11px;color:var(--ink3);font-style:italic;text-align:right;margin-top:8px;min-height:16px;}
+
+.pl-archive-toggle{text-align:center;padding:14px 0;font-size:12px;color:var(--ink3);cursor:pointer;border-top:1px solid var(--rule);margin-top:2rem;transition:color .12s;}
+.pl-archive-toggle:hover{color:var(--ink2);}
+.pl-archive{margin-top:1rem;}
+.pl-arc-week{border:1px solid var(--rule);border-radius:8px;margin-bottom:8px;overflow:hidden;}
+.pl-arc-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--paper2);cursor:pointer;}
+.pl-arc-title{font-size:13px;font-weight:500;color:var(--ink);}
+.pl-arc-meta{font-size:11px;color:var(--ink3);}
+.pl-arc-body{display:none;padding:12px 14px;}
+.pl-arc-body.arc-open{display:block;}
+.pl-arc-day{margin-bottom:10px;}
+.pl-arc-day-name{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-bottom:5px;}
+.pl-arc-slot{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:12px;}
+.pl-arc-slot:last-child{border-bottom:none;}
+.pl-arc-time{color:var(--ink3);width:52px;flex-shrink:0;}
+.pl-arc-text{color:var(--ink2);line-height:1.5;}
+
+/* ── REFERENCE POPUP ── */
+.ref-btn {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--ink); color: var(--paper);
+  border: none; cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  transition: transform 0.15s, opacity 0.15s;
+  font-family: 'Inter', sans-serif;
+}
+.ref-btn:hover { transform: scale(1.08); }
+.ref-btn.hidden { display: none; }
+
+.ref-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(26,25,22,0.55);
+  backdrop-filter: blur(3px);
+  align-items: flex-end; justify-content: flex-end;
+  padding: 1.5rem;
+}
+.ref-overlay.on { display: flex; }
+.ref-panel {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  width: 360px; max-width: calc(100vw - 3rem);
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  display: flex; flex-direction: column;
+}
+.ref-panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-bottom: 1px solid var(--rule);
+  position: sticky; top: 0; background: var(--paper); z-index: 1;
+}
+.ref-panel-title { font-family: 'EB Garamond', serif; font-size: 17px; color: var(--ink); }
+.ref-close {
+  background: none; border: none; font-size: 18px; color: var(--ink3);
+  cursor: pointer; padding: 2px 6px; border-radius: 4px; line-height: 1;
+  transition: color 0.12s;
+}
+.ref-close:hover { color: var(--ink); }
+.ref-panel-body { padding: 12px 18px 18px; }
+.ref-row {
+  display: grid; grid-template-columns: 62px 52px 1fr;
+  gap: 0; padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+.ref-row:last-child { border-bottom: none; }
+.ref-time { font-size: 10px; color: var(--ink3); font-variant-numeric: tabular-nums; padding-top: 2px; line-height: 1.4; }
+.ref-badge { padding-top: 1px; }
+.ref-t { font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 2px; line-height: 1.35; }
+.ref-d { font-size: 11px; color: var(--ink2); line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="sb-logo">War Mode</div>
+  <div class="sb-tag">Nobody's story fits.</div>
+
+  <div class="sb-group">
+    <div class="sb-group-label">Start</div>
+    <button class="sb-item" data-page="planner" onclick="go('planner',this)"><span class="sb-num">02</span>Daily planner</button>
+    <button class="sb-item on" data-page="home" onclick="go('home',this)"><span class="sb-num">·</span>Overview</button>
+    <button class="sb-item" data-page="ritual" onclick="go('ritual',this)"><span class="sb-num">01</span>Morning ritual</button>
+  </div>
+
+  <div class="sb-group">
+    <div class="sb-group-label">Schedule</div>
+    <button class="sb-item" data-page="weekly" onclick="go('weekly',this)"><span class="sb-num">03</span>Weekly plan</button>
+    <button class="sb-item" data-page="phases" onclick="go('phases',this)"><span class="sb-num">04</span>3-month phases</button>
+  </div>
+
+  <div class="sb-group">
+    <div class="sb-group-label">Subjects</div>
+    <button class="sb-item" data-page="subjects" onclick="go('subjects',this)"><span class="sb-num">05</span>Where to focus</button>
+    <button class="sb-item" data-page="priority" onclick="go('priority',this)"><span class="sb-num">06</span>Priority list</button>
+  </div>
+
+  <div class="sb-group">
+    <div class="sb-group-label">You</div>
+    <button class="sb-item" data-page="environment" onclick="go('environment',this)"><span class="sb-num">07</span>Your environment</button>
+    <button class="sb-item" data-page="alone" onclick="go('alone',this)"><span class="sb-num">08</span>On being alone</button>
+    <button class="sb-item" data-page="rules" onclick="go('rules',this)"><span class="sb-num">09</span>The 10 rules</button>
+    <button class="sb-item" data-page="tracker" onclick="go('tracker',this)"><span class="sb-num">10</span>Tracker</button>
+  </div>
+
+  <div class="sb-foot">"It's just me who I choose to be."</div>
+</aside>
+
+<div class="main">
+
+<div class="mobile-bar">
+  <select id="mobileSelect" onchange="go(this.value)">
+    <option value="planner">02 — Daily planner</option>
+    <option value="home">Overview</option>
+    <option value="ritual">01 — Morning ritual</option>
+    <option value="weekly">03 — Weekly plan</option>
+    <option value="phases">04 — 3-month phases</option>
+    <option value="subjects">05 — Where to focus</option>
+    <option value="priority">06 — Priority list</option>
+    <option value="environment">07 — Your environment</option>
+    <option value="alone">08 — On being alone</option>
+    <option value="rules">09 — The 10 rules</option>
+    <option value="tracker">10 — Tracker</option>
+  </select>
+</div>
+
+<div class="main-inner">
+
+<div id="page-planner" class="page">
+<section>
+<div class="sec-label">Your day — tracked precisely</div>
+<h2 class="sec-h">Daily planner</h2>
+<p class="sec-p">Hit Start when you begin something. Stop when you're done. It logs everything automatically.</p>
+
+<!-- TIMER BLOCK -->
+<div class="pl-timer-block" id="plTimerBlock">
+  <div class="pl-timer-display" id="plTimerDisplay">00:00:00</div>
+  <input class="pl-timer-input" id="plTimerLabel" type="text" placeholder="What are you doing? e.g. PW Lecture 1, nap, scrolling...">
+  <div class="pl-timer-tags">
+    <button class="pl-ttag" id="plTTagStudy" onclick="plSetTimerTag('study')">📚 Study</button>
+    <button class="pl-ttag" id="plTTagSleep" onclick="plSetTimerTag('sleep')">😴 Sleep</button>
+    <button class="pl-ttag" id="plTTagWaste" onclick="plSetTimerTag('waste')">📵 Time waste</button>
+  </div>
+  <button class="pl-start-btn" id="plStartBtn" onclick="plStartStop()">Start</button>
+</div>
+
+<!-- LOG -->
+<div class="pl-log-head">
+  <div class="pl-log-title">Today's log</div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <div class="pl-log-date" id="plLogDate"></div>
+    <button class="pl-log-clear" onclick="plClearToday()">Clear today</button>
+  </div>
+</div>
+<div class="pl-log" id="plLog"></div>
+
+<!-- ANALYSIS -->
+<div class="pl-analysis" id="plAnalysis">
+  <div class="pl-analysis-head">
+    <div class="pl-analysis-title">Today's breakdown</div>
+    <div class="pl-analysis-sub" id="plAnalysisSub">Start tracking to see analysis</div>
+  </div>
+  <div class="pl-analysis-body">
+    <div class="pl-bars" id="plBars"></div>
+    <div class="pl-analysis-note" id="plAnalysisNote"></div>
+  </div>
+</div>
+
+<!-- WEEK NAV + ARCHIVE -->
+<div class="pl-week-row">
+  <button class="pl-nav" onclick="plPrev()">←</button>
+  <div class="pl-week-label" id="plWeekLabel">This week</div>
+  <button class="pl-nav" onclick="plNext()">→</button>
+</div>
+<div class="pl-archive-toggle" onclick="plToggleArchive()">
+  <span id="plArcToggleTxt">View past days ↓</span>
+</div>
+<div class="pl-archive" id="plArchive" style="display:none;"></div>
+
+</section>
+</div>
+<div id="page-home" class="page on">
+
+<div class="hero-kicker">PW Arjuna batch &nbsp;·&nbsp; 3 months &nbsp;·&nbsp; nobody's story fits</div>
+<h1 class="hero-h">It's just me<br>who I <em>choose</em><br>to be.</h1>
+
+<div class="target">
+  <div class="target-text">↗ IIT Bombay &nbsp;/&nbsp; IIIT Bangalore — JEE 2025</div>
+</div>
+
+<div class="ticker">
+  <div class="tick"><div class="tick-l">Days left</div><div class="tick-v" id="daysLeft">—</div></div>
+  <div class="tick"><div class="tick-l">Study hrs/day</div><div class="tick-v">10–12</div></div>
+  <div class="tick"><div class="tick-l">Lectures/day</div><div class="tick-v">2–3 min</div></div>
+  <div class="tick"><div class="tick-l">Days/week</div><div class="tick-v">7</div></div>
+</div>
+
+<div class="nobody-box">
+  <div class="nobody-q">"Nobody's story fits."</div>
+  <p class="nobody-p">That's not a problem. That's the whole point. Spider-Man didn't follow anyone's script either — no template, no mentor standing by, just a kid figuring it out one problem at a time, taking responsibility when everything was against him. You're not behind on someone else's timeline. You're writing yours. It starts today.</p>
+</div>
+
+<div class="spider-block">
+  <div class="spider-q">"With great power comes great responsibility."</div>
+  <div class="spider-note">You have a mind that wants to understand things. Physics pulls at you even now. That's power — untrained, rough, but real. The responsibility is to not waste it. Not for IIT. For yourself.</div>
+</div>
+
+<div class="sec-label" style="margin-top:2rem;">How are you feeling right now?</div>
+<div class="mood-row">
+  <button class="mood-btn" onclick="setMood('empty')">Empty</button>
+  <button class="mood-btn" onclick="setMood('anxious')">Anxious</button>
+  <button class="mood-btn" onclick="setMood('angry')">Angry</button>
+  <button class="mood-btn" onclick="setMood('okay')">Okay</button>
+  <button class="mood-btn" onclick="setMood('ready')">Ready</button>
+</div>
+<div class="mood-msg" id="moodMsg">Pick one — no right answer.</div>
+
+<hr class="rule" style="margin:2rem 0;">
+
+<div class="sec-label">Find your way around</div>
+<h2 class="sec-h" style="margin-bottom:6px;">What's in here</h2>
+<p class="sec-p" style="margin-bottom:0;">Ten pages. Click any one. Or use the sidebar. Nothing is sequential except the priority list itself.</p>
+
+<div class="map-grid">
+  <div class="map-card" onclick="go('ritual')"><div class="map-n">01</div><div class="map-t">Morning ritual</div><div class="map-d">5 AM, every day. Six steps before you open a single book.</div></div>
+  <div class="map-card" onclick="go('weekly')"><div class="map-n">03</div><div class="map-t">Weekly plan</div><div class="map-d">Seven days, each with its own focus. Saturday mocks. Sunday rest.</div></div>
+  <div class="map-card" onclick="go('phases')"><div class="map-n">04</div><div class="map-t">3-month phases</div><div class="map-d">Foundation → acceleration → exam mode. The 90-day arc.</div></div>
+  <div class="map-card" onclick="go('subjects')"><div class="map-n">05</div><div class="map-t">Where to focus</div><div class="map-d">Quick-glance shortlist per subject. The headline version.</div></div>
+  <div class="map-card" onclick="go('priority')"><div class="map-n">06</div><div class="map-t">Priority list</div><div class="map-d">Every pending chapter — class 11 + 12, ranked by marks per hour.</div></div>
+  <div class="map-card" onclick="go('environment')"><div class="map-n">07</div><div class="map-t">Your environment</div><div class="map-d">Study space, shifting house, the small things that compound.</div></div>
+  <div class="map-card" onclick="go('alone')"><div class="map-n">08</div><div class="map-t">On being alone</div><div class="map-d">Why carrying this alone is not the disadvantage it feels like.</div></div>
+  <div class="map-card" onclick="go('rules')"><div class="map-n">09</div><div class="map-t">The 10 rules</div><div class="map-d">Not suggestions. What holds everything else together.</div></div>
+  <div class="map-card" onclick="go('tracker')"><div class="map-n">10</div><div class="map-t">Tracker</div><div class="map-d">Mark your days. Just you and the record.</div></div>
+</div>
+
+</div>
+
+<div id="page-ritual" class="page"><section>
+<div class="spark-box" style="margin-bottom:2rem;">
+  <strong>Physics still has a spark in you.</strong> That 1% — protect it. Don't open Physics when you're at your lowest. Open it when you have even a sliver of energy, because that subject responds to curiosity more than the others. Let it be the reward, not the punishment.
+</div>
+<div class="sec-label">Every morning — no exceptions</div>
+  <h2 class="sec-h">The morning ritual</h2>
+  <p class="sec-p">5 AM in Meerut. The city hasn't woken up yet. The notifications haven't started. This hour belongs entirely to you — and that's not an accident. It's a choice you make the night before by sleeping at 9:30.</p>
+  <div class="ritual-grid">
+    <div class="ritual-card">
+      <div class="ritual-t">5:00 AM</div>
+      <div class="ritual-n">Alarm off. Feet on floor.</div>
+      <div class="ritual-d">No snooze. No phone. Just feet on the floor. That's the only rule for the first ten seconds.</div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-t">5:02</div>
+      <div class="ritual-n">Cold water splash</div>
+      <div class="ritual-d">Activates the dive reflex. Resets your nervous system in about ten seconds. Do it.</div>
+      <div class="ritual-o">Jal neti tradition</div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-t">5:05</div>
+      <div class="ritual-n">Five slow breaths</div>
+      <div class="ritual-d">Inhale 4 counts, hold 4, exhale 6. Five rounds. Your wandering mind calms down whether it wants to or not.</div>
+      <div class="ritual-o">Pranayama, simplified</div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-t">5:10</div>
+      <div class="ritual-n">Emotion dump</div>
+      <div class="ritual-d">Ten minutes, pen and paper. Everything inside — the pressure, the relationship, the fear — write it. No filter. Clears your mental RAM before study begins.</div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-t">5:20</div>
+      <div class="ritual-n">Walk — no phone</div>
+      <div class="ritual-d">10–15 minutes in the Meerut morning air. No music. The quiet streets. This is your Sandhyavandanam — greeting the day before asking anything of it.</div>
+      <div class="ritual-o">Vedic morning practice</div>
+    </div>
+    <div class="ritual-card">
+      <div class="ritual-t">5:35</div>
+      <div class="ritual-n">Say it once. Then begin.</div>
+      <div class="ritual-d">Out loud: "It's just me who I choose to be." Open Arjuna. First lecture. No ceremony after that.</div>
+      <div class="ritual-o">Your words. Your call.</div>
+    </div>
+  </div></section></div>
+
+<div id="page-weekly" class="page"><section><div class="sec-label">Subject rotation</div>
+  <h2 class="sec-h">Weekly plan</h2>
+  <p class="sec-p">Each day has a primary focus, but all three subjects are covered daily through lectures. Saturday is mock day. Sunday has one light lecture and then genuine rest.</p>
+  <div class="tabs">
+    <button class="tb on" onclick="sd('mon',this)">Monday</button>
+    <button class="tb" onclick="sd('tue',this)">Tuesday</button>
+    <button class="tb" onclick="sd('wed',this)">Wednesday</button>
+    <button class="tb" onclick="sd('thu',this)">Thursday</button>
+    <button class="tb" onclick="sd('fri',this)">Friday</button>
+    <button class="tb" onclick="sd('sat',this)">Saturday</button>
+    <button class="tb" onclick="sd('sun',this)">Sunday</button>
+  </div>
+
+  <div id="mon" class="dp on sched">
+    <div class="srow"><div class="srow-time">L1</div><div class="srow-badge"><span class="tag t-phy">Phy</span></div><div class="srow-content"><div class="srow-t">Kinematics & Laws of Motion</div><div class="srow-d">Equations of motion, Newton's laws, friction, constraint motion. DPP same day, no exception.</div></div></div>
+    <div class="srow"><div class="srow-time">L2</div><div class="srow-badge"><span class="tag t-che">Che</span></div><div class="srow-content"><div class="srow-t">Thermodynamics — Physical Chemistry</div><div class="srow-d">Laws, enthalpy, entropy, Gibbs free energy. Among the highest-scoring Physical Chem topics. DPP same day.</div></div></div>
+    <div class="srow"><div class="srow-time">Solve</div><div class="srow-badge"><span class="tag t-mat">Mat</span></div><div class="srow-content"><div class="srow-t">Algebra — Quadratics & Complex Numbers</div><div class="srow-d">20 JEE-level problems. Hand on paper. Never look at solutions before attempting.</div></div></div>
+    <div class="srow"><div class="srow-time">L3</div><div class="srow-badge"><span class="tag t-mat">Mat</span></div><div class="srow-content"><div class="srow-t">Calculus — current Arjuna chapter</div><div class="srow-d">Limits, differentiation, or integration — wherever you are in the batch. DPP same day.</div></div></div>
+  </div>
+  <div id="tue" class="dp sched">
+    <div class="srow"><div class="srow-time">L1</div><div class="srow-badge"><span class="tag t-mat">Mat</span></div><div class="srow-content"><div class="srow-t">Coordinate Geometry — Lines & Circles</div><div class="srow-d">Line equations, angle between lines, tangent and normal to circles. DPP same day.</div></div></div>
+    <div class="srow"><div class="srow-time">L2</div><div class="srow-badge"><span class="tag t-phy">Phy</span></div><div class="srow-content"><div class="srow-t">Electrostatics — highest weightage Physics</div><div class="srow-d">Coulomb's law, Gauss's theorem, potential, capacitors. Give this your full attention. DPP same day.</div></div></div>
+    <div class="srow"><div class="srow-time">Solve</div><div class="srow-badge"><span class="tag t-che">Che</span></div><div class="srow-content"><div class="srow-t">Organic — Named Reactions & Mechanisms</div><div class="srow-d">SN1/SN2, addition, elimination. Build a reaction chart — one mechanism per box, in your hand.</div></div></div>
+    <div class="srow"><div class="srow-time">L3</div><div class="srow-badge"><span class="tag t-che">Che</span></div><div class="srow-content"><div class="srow-t">Organic Chemistry — current Arjuna chapter</div><div class="srow-d">GOC, hydrocarbons, or functional groups. DPP same day.</div></div></div>
+  </div>
+  <div id="wed" class="dp sched">
+    <div class="srow"><div class="srow-time">L1</div><div class="srow-badge"><span class="tag t-che">Che</span></div><div class="srow-content"><div class="srow-t">Inorganic — P-block Elements</div><div class="srow-d">Groups 15–18, key reactions, properties, exceptions. Make a one-page summary sheet while watching. DPP same day.</div></div></div>
+    <div class="srow"><div class="srow-time">L2</div><div class="srow-badge"><span class="tag t-mat">Mat</span></div><div class="srow-content"><div class="srow-t">Probability & Permutation Combination</div><div class="srow-d">High JEE Mains weightage. Classical probability, Bayes' theorem, P&C combinations. DPP same day.</div></div></div>
+    <div class="srow"><div class="srow-time">Solve</div><div class="srow-badge"><span class="tag t-phy">Phy</span></div><div class="srow-content"><div class="srow-t">Optics & Waves — past JEE PYQs</div><div class="srow-d">Ray optics, SHM, standing waves. 20 mixed problems from the last 5 years.</div></div></div>
+    <div class="srow"><div class="srow-time">L3</div><div class="srow-badge"><span class="tag t-phy">Phy</span></div><div class="srow-content"><div class="srow-t">Modern Physics — current Arjuna chapter</div><div class="srow-d">Photoelectric effect, Bohr model, nuclear — high scoring, mostly memory. DPP same day.</div></div></div>
+  </div>
+  <div id="thu" class="dp sched">
+    <div class="srow"><div class="srow-time">L1</div><div class="srow-badge"><span class="tag t-phy">Phy</span></div><div class="srow-content"><div class="srow-t">Magnetism & Electromagnetic Induction</div><div class="srow-d">Biot-Savart, Ampere's law, Faraday, Lenz. Very high JEE weightage. DPP same day.</div></div></div>
+    <div class="srow"><div class="srow-time">L2</div><div class="srow-badge"><span class="tag t-mat">Mat</span></div><div class="srow-content"><div class="srow-t">Vectors & 3D Geometry</div><div class="srow-d">Dot and cross products, lines and planes in 3D space. DPP same day.</div></div></div>
+    <div class="srow"><div class="srow-time">Solve</div><div class="srow-badge"><span class="tag t-che">Che</span></div><div class="srow-content"><div class="srow-t">Physical Chem Numericals</div><div class="srow-d">Mole concept, stoichiometry, Faraday's laws of electrolysis. 20 problems by hand.</div></div></div>
+    <div class="srow"><div class="srow-time">L3</div><div class="srow-badge"><span class="tag t-rev">Backlog</span></div><div class="srow-content"><div class="srow-t">Clear any pending Arjuna lecture</div><div class="srow-d">Thursday is your safety net. No lecture should be more than 3 days old. DPP same day.</div></div></div>
+  </div>
+  <div id="fri" class="dp sched">
+    <div class="srow"><div class="srow-time">L1</div><div class="srow-badge"><span class="tag t-mat">Mat</span></div><div class="srow-content"><div class="srow-t">Integral Calculus + Differential Equations</div><div class="srow-d">Area under curve, definite integrals, basic DEs. DPP same day.</div></div></div>
+    <div class="srow"><div class="srow-time">L2</div><div class="srow-badge"><span class="tag t-che">Che</span></div><div class="srow-content"><div class="srow-t">Biomolecules, Polymers & Chemistry in Daily Life</div><div class="srow-d">Easy guaranteed marks. Pure memory. Make a one-page chart. DPP same day.</div></div></div>
+    <div class="srow"><div class="srow-time">Solve</div><div class="srow-badge"><span class="tag t-phy">Phy</span></div><div class="srow-content"><div class="srow-t">Mixed JEE Mains PYQs — Physics</div><div class="srow-d">Last 5 years. Timed. Every wrong answer — concept gap, silly mistake, or time pressure. Log it.</div></div></div>
+    <div class="srow"><div class="srow-time">Evening</div><div class="srow-badge"><span class="tag t-rev">Drill</span></div><div class="srow-content"><div class="srow-t">Full week formula revision</div><div class="srow-d">Every formula from Monday to Friday. Blank on one → write it five times. No exceptions.</div></div></div>
+  </div>
+  <div id="sat" class="dp sched">
+    <div class="srow"><div class="srow-time">6:30–9:30</div><div class="srow-badge"><span class="tag t-mock">Mock</span></div><div class="srow-content"><div class="srow-t">Full JEE Mains mock — exam conditions</div><div class="srow-d">Strictly timed. No phone, no pausing, no checking mid-way. Treat it like the actual exam hall. Your score is not the point today — your process is.</div></div></div>
+    <div class="srow"><div class="srow-time">10:00–1:00</div><div class="srow-badge"><span class="tag t-rev">Analyse</span></div><div class="srow-content"><div class="srow-t">Deep error analysis — every wrong answer</div><div class="srow-d">Concept gap, silly mistake, or time issue? Log every single one in your error notebook. This is where the gap between you and IIT Bombay closes — not in the mock itself.</div></div></div>
+    <div class="srow"><div class="srow-time">2:00–4:30</div><div class="srow-badge"><span class="tag t-lec">Fix</span></div><div class="srow-content"><div class="srow-t">Weakest subject from mock — 1 Arjuna lecture</div><div class="srow-d">Whichever subject you scored worst in — one PW lecture on that exact weak spot. DPP after. Turn the wound into a weapon.</div></div></div>
+    <div class="srow"><div class="srow-time">5:00–6:30</div><div class="srow-badge"><span class="tag t-rev">Summary</span></div><div class="srow-content"><div class="srow-t">Weekly one-pagers — one per subject</div><div class="srow-d">Key formulas, weak points this week, what needs more time next week. Three pages, filed.</div></div></div>
+  </div>
+  <div id="sun" class="dp sched">
+    <div class="srow"><div class="srow-time">Morning</div><div class="srow-badge"><span class="tag t-lec">Light</span></div><div class="srow-content"><div class="srow-t">1 Arjuna lecture — most behind subject only</div><div class="srow-d">One lecture. One DPP after. Then stop completely. Do not push for more today.</div></div></div>
+    <div class="srow"><div class="srow-time">Afternoon</div><div class="srow-badge"><span class="tag t-rev">Revise</span></div><div class="srow-content"><div class="srow-t">Full week consolidation — no new content</div><div class="srow-d">Go through all 7 days' notes. Active recall only. This session is what locks the entire week into long-term memory.</div></div></div>
+    <div class="srow"><div class="srow-time">After 5 PM</div><div class="srow-badge"><span class="tag t-rest">Rest</span></div><div class="srow-content"><div class="srow-t">Complete rest — no JEE after 5 PM</div><div class="srow-d">Walk. Eat well. Do something that has nothing to do with JEE. Your brain needs this to survive 90 days at this intensity without breaking.</div></div></div>
+    <div class="srow"><div class="srow-time">9:00 PM</div><div class="srow-badge"><span class="tag t-rev">Plan</span></div><div class="srow-content"><div class="srow-t">Next week — 15 minutes only</div><div class="srow-d">Write Monday's first lecture topic and your single goal for next week. Sleep at 9:30. Tomorrow it starts again.</div></div></div>
+  </div></section></div>
+
+<div id="page-phases" class="page"><section><div class="sec-label">The big picture</div>
+  <h2 class="sec-h">3-month phase plan</h2>
+  <p class="sec-p">Three phases. The order matters — don't skip ahead. This is how exam readiness actually builds in a brain.</p>
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-top">
+        <div class="phase-name">Phase 1 — Foundation sprint</div>
+        <div class="phase-month">Month 1</div>
+      </div>
+      <div class="phase-grid">
+        <div class="phase-sub"><div class="ps-name">Physics</div><div class="ps-list">Mechanics, Thermodynamics, Waves, SHM</div></div>
+        <div class="phase-sub"><div class="ps-name">Chemistry</div><div class="ps-list">Physical Chem, GOC, Mole concept, Basic Organic</div></div>
+        <div class="phase-sub"><div class="ps-name">Maths</div><div class="ps-list">Algebra, Trigonometry, Calculus basics</div></div>
+      </div>
+      <div class="phase-goal"><em>Goal:</em> High-weightage foundation chapters covered once. 3 Arjuna lectures/day minimum. DPP same day always. Begin Saturday mocks from week 3.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-top">
+        <div class="phase-name">Phase 2 — Acceleration</div>
+        <div class="phase-month">Month 2</div>
+      </div>
+      <div class="phase-grid">
+        <div class="phase-sub"><div class="ps-name">Physics</div><div class="ps-list">Electrostatics, Current Electricity, Optics, Modern Physics</div></div>
+        <div class="phase-sub"><div class="ps-name">Chemistry</div><div class="ps-list">Inorganic, Organic reactions, Electrochemistry, Coordination</div></div>
+        <div class="phase-sub"><div class="ps-name">Maths</div><div class="ps-list">Coordinate Geometry, Vectors, 3D, Probability, Integration</div></div>
+      </div>
+      <div class="phase-goal"><em>Goal:</em> All remaining Arjuna lectures done. Error notebook filling up. Your Saturday mock score visibly rises — notice that number. It's proof.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-top">
+        <div class="phase-name">Phase 3 — Exam mode</div>
+        <div class="phase-month">Month 3–4</div>
+      </div>
+      <div class="phase-grid">
+        <div class="phase-sub"><div class="ps-name">Physics</div><div class="ps-list">Full PYQ mastery, formula sheets, weak chapter intensive</div></div>
+        <div class="phase-sub"><div class="ps-name">Chemistry</div><div class="ps-list">Reaction charts, inorganic facts drilled, mock analysis fixes</div></div>
+        <div class="phase-sub"><div class="ps-name">Maths</div><div class="ps-list">Speed drills, integration mastery, targeted weak topics</div></div>
+      </div>
+      <div class="phase-goal"><em>Goal:</em> Zero new content. Only revision, mocks, targeted fixes. Two full mocks per week. Sleep and routine protected above everything else. You are ready.</div>
+    </div>
+  </div></section></div>
+
+<div id="page-subjects" class="page"><section><div class="sec-label">All three feel impossible right now</div>
+  <h2 class="sec-h">Where to focus first</h2>
+  <p class="sec-p">Highest JEE Mains weightage, fastest returns. Do these in order — don't jump around.</p>
+  <div class="subj-grid">
+    <div class="subj-card">
+      <div class="subj-name"><div class="subj-dot" style="background:var(--acc)"></div>Physics</div>
+      <div class="subj-label">Start here ↓</div>
+      <ul class="subj-list">
+        <li>Electrostatics & capacitors</li>
+        <li>Current electricity</li>
+        <li>Laws of Motion</li>
+        <li>Modern Physics</li>
+        <li>Magnetism & EMI</li>
+        <li>Optics</li>
+      </ul>
+    </div>
+    <div class="subj-card">
+      <div class="subj-name"><div class="subj-dot" style="background:var(--green)"></div>Chemistry</div>
+      <div class="subj-label">Start here ↓</div>
+      <ul class="subj-list">
+        <li>Mole concept & stoichiometry</li>
+        <li>Chemical equilibrium</li>
+        <li>Electrochemistry</li>
+        <li>GOC & organic reactions</li>
+        <li>P-block elements</li>
+        <li>Coordination compounds</li>
+      </ul>
+    </div>
+    <div class="subj-card">
+      <div class="subj-name"><div class="subj-dot" style="background:var(--amber)"></div>Maths</div>
+      <div class="subj-label">Start here ↓</div>
+      <ul class="subj-list">
+        <li>Limits & continuity</li>
+        <li>Integral calculus</li>
+        <li>Coordinate geometry</li>
+        <li>Probability & P&C</li>
+        <li>Matrices & determinants</li>
+        <li>Vectors & 3D</li>
+      </ul>
+    </div>
+  </div></section></div>
+
+<div id="page-priority" class="page"><section><div class="sec-label">Your real numbers, ranked — class 11 + 12 combined</div>
+  <h2 class="sec-h">Full priority list</h2>
+  <p class="sec-p">Ranked by marks-per-hour, not lecture order. Maths 10/48 done, Physics 7/36 done, Physical Chem 3/43 done, Organic 0/12 done. This list tells you exactly what to attack and in what order — across both years, combined.</p>
+
+  <div class="pr-legend">
+    <div class="pr-leg-item"><span class="pr-tag tag-must">Must do</span> full lecture + DPP, no shortcuts</div>
+    <div class="pr-leg-item"><span class="pr-tag tag-high">High</span> next in line, same treatment</div>
+    <div class="pr-leg-item"><span class="pr-tag tag-med">Medium</span> only if time allows</div>
+    <div class="pr-leg-item"><span class="pr-tag tag-light">Light pass</span> formula sheet + PYQs only, skip full lecture</div>
+  </div>
+
+  <div class="pr-subject">
+    <div class="pr-head">
+      <div class="pr-name"><div class="pr-dot" style="background:var(--amber)"></div>Maths</div>
+      <div class="pr-meta">10 / 48 lectures done &nbsp;·&nbsp; ~35% of paper</div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">Must do — full lecture + DPP</div>
+      <div class="pr-row"><div class="pr-rank">01</div><div class="pr-chap">Coordinate Geometry — straight lines, circles, conics <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-must">~10% weight</span></div>
+      <div class="pr-row"><div class="pr-rank">02</div><div class="pr-chap">Limits, Continuity & Differentiability <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-must">High freq</span></div>
+      <div class="pr-row"><div class="pr-rank">03</div><div class="pr-chap">Integral Calculus — definite & indefinite <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-must">High freq</span></div>
+      <div class="pr-row"><div class="pr-rank">04</div><div class="pr-chap">Complex Numbers & Quadratic Equations <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-must">High freq</span></div>
+      <div class="pr-row"><div class="pr-rank">05</div><div class="pr-chap">Matrices & Determinants <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-must">High freq</span></div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">High priority — next</div>
+      <div class="pr-row"><div class="pr-rank">06</div><div class="pr-chap">3D Geometry <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+      <div class="pr-row"><div class="pr-rank">07</div><div class="pr-chap">Vector Algebra <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+      <div class="pr-row"><div class="pr-rank">08</div><div class="pr-chap">Permutations & Combinations <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+      <div class="pr-row"><div class="pr-rank">09</div><div class="pr-chap">Probability <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+      <div class="pr-row"><div class="pr-rank">10</div><div class="pr-chap">Differential Equations <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+      <div class="pr-row"><div class="pr-rank">11</div><div class="pr-chap">Sequences & Series <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-high">Moderate</span></div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">Medium — if time allows</div>
+      <div class="pr-row"><div class="pr-rank">12</div><div class="pr-chap">Binomial Theorem <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-med">Moderate</span></div>
+      <div class="pr-row"><div class="pr-rank">13</div><div class="pr-chap">Statistics <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-med">Moderate</span></div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">Light pass — formulas + PYQs only</div>
+      <div class="pr-row"><div class="pr-rank">14</div><div class="pr-chap">Trigonometric Functions & Equations <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-light">Lower weight alone</span></div>
+      <div class="pr-row"><div class="pr-rank">15</div><div class="pr-chap">Sets, Relations & Functions <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-light">Lower weight</span></div>
+      <div class="pr-row"><div class="pr-rank">16</div><div class="pr-chap">Mathematical Reasoning <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-light">Rare, 0-1 Q</span></div>
+    </div>
+
+    <div class="pr-note">Maths is already your strongest subject and carries the most weight in the paper. Push it hardest — it pays back the most per hour you put in.</div>
+  </div>
+
+  <div class="pr-subject">
+    <div class="pr-head">
+      <div class="pr-name"><div class="pr-dot" style="background:var(--green)"></div>Chemistry</div>
+      <div class="pr-meta">Physical 3 / 43 &nbsp;·&nbsp; Organic 0 / 12 done &nbsp;·&nbsp; ~22.5% of paper</div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">Must do — full lecture + DPP</div>
+      <div class="pr-row"><div class="pr-rank">01</div><div class="pr-chap">Mole Concept & Stoichiometry <span class="cls">(Cl. 11, Physical)</span></div><span class="pr-tag tag-must">Foundation — unlocks rest</span></div>
+      <div class="pr-row"><div class="pr-rank">02</div><div class="pr-chap">GOC — General Organic Chemistry <span class="cls">(Cl. 11, Organic)</span></div><span class="pr-tag tag-must">Unlocks all Organic</span></div>
+      <div class="pr-row"><div class="pr-rank">03</div><div class="pr-chap">Atomic Structure <span class="cls">(Cl. 11, Physical)</span></div><span class="pr-tag tag-must">High weight</span></div>
+      <div class="pr-row"><div class="pr-rank">04</div><div class="pr-chap">Chemical Thermodynamics <span class="cls">(Cl. 11, Physical)</span></div><span class="pr-tag tag-must">High weight</span></div>
+      <div class="pr-row"><div class="pr-rank">05</div><div class="pr-chap">Equilibrium — Chemical & Ionic <span class="cls">(Cl. 11, Physical)</span></div><span class="pr-tag tag-must">High weight</span></div>
+      <div class="pr-row"><div class="pr-rank">06</div><div class="pr-chap">Periodic Table & Periodicity <span class="cls">(Cl. 11, Inorganic)</span></div><span class="pr-tag tag-must">High weight</span></div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">High priority — next</div>
+      <div class="pr-row"><div class="pr-rank">07</div><div class="pr-chap">Hydrocarbons — Alkanes, Alkenes, Alkynes, Benzene <span class="cls">(Cl. 11, Organic)</span></div><span class="pr-tag tag-high">High weight</span></div>
+      <div class="pr-row"><div class="pr-rank">08</div><div class="pr-chap">p-Block Elements (Groups 13-18) <span class="cls">(Cl. 11+12)</span></div><span class="pr-tag tag-high">High weight</span></div>
+      <div class="pr-row"><div class="pr-rank">09</div><div class="pr-chap">Electrochemistry <span class="cls">(Cl. 12, Physical)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+      <div class="pr-row"><div class="pr-rank">10</div><div class="pr-chap">Coordination Compounds <span class="cls">(Cl. 12, Inorganic)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+      <div class="pr-row"><div class="pr-rank">11</div><div class="pr-chap">d & f Block Elements <span class="cls">(Cl. 12, Inorganic)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+      <div class="pr-row"><div class="pr-rank">12</div><div class="pr-chap">Alcohols, Phenols & Ethers <span class="cls">(Cl. 12, Organic)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+      <div class="pr-row"><div class="pr-rank">13</div><div class="pr-chap">Aldehydes, Ketones & Carboxylic Acids <span class="cls">(Cl. 12, Organic)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">Medium — if time allows</div>
+      <div class="pr-row"><div class="pr-rank">14</div><div class="pr-chap">Chemical Kinetics <span class="cls">(Cl. 12, Physical)</span></div><span class="pr-tag tag-med">Moderate</span></div>
+      <div class="pr-row"><div class="pr-rank">15</div><div class="pr-chap">Solutions <span class="cls">(Cl. 12, Physical)</span></div><span class="pr-tag tag-med">Moderate</span></div>
+      <div class="pr-row"><div class="pr-rank">16</div><div class="pr-chap">Haloalkanes & Haloarenes <span class="cls">(Cl. 12, Organic)</span></div><span class="pr-tag tag-med">Moderate</span></div>
+      <div class="pr-row"><div class="pr-rank">17</div><div class="pr-chap">s-Block Elements <span class="cls">(Cl. 11, Inorganic)</span></div><span class="pr-tag tag-med">Moderate</span></div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">Light pass — formulas + PYQs only</div>
+      <div class="pr-row"><div class="pr-rank">18</div><div class="pr-chap">Biomolecules, Polymers, Chemistry in Daily Life <span class="cls">(Cl. 12, Organic)</span></div><span class="pr-tag tag-light">Pure memory, fast</span></div>
+      <div class="pr-row"><div class="pr-rank">19</div><div class="pr-chap">Surface Chemistry <span class="cls">(Cl. 12, Physical)</span></div><span class="pr-tag tag-light">Lower weight</span></div>
+      <div class="pr-row"><div class="pr-rank">20</div><div class="pr-chap">General Principles of Metallurgy <span class="cls">(Cl. 12, Inorganic)</span></div><span class="pr-tag tag-light">Lower weight</span></div>
+      <div class="pr-row"><div class="pr-rank">21</div><div class="pr-chap">Environmental Chemistry, Hydrogen, Redox <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-light">Low freq</span></div>
+    </div>
+
+    <div class="pr-note">Organic is at zero — that's the scariest number on this page. But GOC is the master key: once it clicks, Hydrocarbons and everything downstream moves much faster. Don't skip ahead of it.</div>
+  </div>
+
+  <div class="pr-subject">
+    <div class="pr-head">
+      <div class="pr-name"><div class="pr-dot" style="background:var(--acc)"></div>Physics</div>
+      <div class="pr-meta">7 / 36 lectures done &nbsp;·&nbsp; ~22.5% of paper</div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">Must do — full lecture + DPP</div>
+      <div class="pr-row"><div class="pr-rank">01</div><div class="pr-chap">Current Electricity <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-must">~6% weight</span></div>
+      <div class="pr-row"><div class="pr-rank">02</div><div class="pr-chap">Electrostatics & Capacitors <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-must">~4% weight</span></div>
+      <div class="pr-row"><div class="pr-rank">03</div><div class="pr-chap">Laws of Motion <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-must">~4% weight</span></div>
+      <div class="pr-row"><div class="pr-rank">04</div><div class="pr-chap">Kinematics — motion in 1D & 2D <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-must">Foundation</span></div>
+      <div class="pr-row"><div class="pr-rank">05</div><div class="pr-chap">Modern Physics — photoelectric, atoms, nuclei <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-must">High weight, easy marks</span></div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">High priority — next</div>
+      <div class="pr-row"><div class="pr-rank">06</div><div class="pr-chap">Heat & Thermodynamics <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-high">High weight</span></div>
+      <div class="pr-row"><div class="pr-rank">07</div><div class="pr-chap">Ray Optics <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-high">High weight</span></div>
+      <div class="pr-row"><div class="pr-rank">08</div><div class="pr-chap">Wave Optics <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-high">High weight</span></div>
+      <div class="pr-row"><div class="pr-rank">09</div><div class="pr-chap">Magnetic Effects of Current <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-high">High weight</span></div>
+      <div class="pr-row"><div class="pr-rank">10</div><div class="pr-chap">Electromagnetic Induction + AC <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-high">High weight</span></div>
+      <div class="pr-row"><div class="pr-rank">11</div><div class="pr-chap">Rotational Motion & Centre of Mass <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+      <div class="pr-row"><div class="pr-rank">12</div><div class="pr-chap">Work, Energy & Power <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-high">Consistent</span></div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">Medium — if time allows</div>
+      <div class="pr-row"><div class="pr-rank">13</div><div class="pr-chap">Oscillations & Waves <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-med">Moderate</span></div>
+      <div class="pr-row"><div class="pr-rank">14</div><div class="pr-chap">Gravitation <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-med">Moderate</span></div>
+      <div class="pr-row"><div class="pr-rank">15</div><div class="pr-chap">Fluid Mechanics & Properties of Matter <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-med">Moderate</span></div>
+      <div class="pr-row"><div class="pr-rank">16</div><div class="pr-chap">Electromagnetic Waves <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-med">Few questions, easy</span></div>
+    </div>
+
+    <div class="pr-tier">
+      <div class="pr-tier-label">Light pass — formulas + PYQs only</div>
+      <div class="pr-row"><div class="pr-rank">17</div><div class="pr-chap">Semiconductor & Electronic Devices <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-light">Lower weight</span></div>
+      <div class="pr-row"><div class="pr-rank">18</div><div class="pr-chap">Communication Systems <span class="cls">(Cl. 12)</span></div><span class="pr-tag tag-light">Lower weight</span></div>
+      <div class="pr-row"><div class="pr-rank">19</div><div class="pr-chap">Units, Dimensions & Errors <span class="cls">(Cl. 11)</span></div><span class="pr-tag tag-light">1-2 Q, quick revision</span></div>
+    </div>
+
+    <div class="pr-note">Current Electricity and Electrostatics together are worth attacking back-to-back — they share circuit logic and reinforce each other.</div>
+  </div>
+
+  <div class="pr-note" style="margin-top:0.5rem;">
+    The honest math: "must do" + "high priority" across all three subjects is roughly 25–30 chapters out of 139 pending — not all of them. At a steady pace of 2 must-do lectures a day with same-day DPP, this list alone is realistic in 90 days. "Light pass" chapters get a formula sheet and PYQs only — never a full lecture — unless everything above is done early.
+  </div></section></div>
+
+<div id="page-environment" class="page"><section><div class="sec-label">Built for wherever you are right now</div>
+  <h2 class="sec-h">Your environment</h2><p class="sec-p" style="margin-bottom:1.5rem;">Meerut plan got cancelled. House is shifting. Location is uncertain. None of that can stop the alarm going off at 5 AM — that clock follows you wherever you go.</p>
+  <p class="sec-p">Small environment changes compound over 90 days into something significant. These are specific to you.</p>
+  <div class="env-card">
+    <div class="env-t">Morning walk — Meerut streets before 5:30 AM</div>
+    <ul class="env-list">
+      <li>Go before the city wakes. The quiet is the whole point — your brain is processing last night's learning during this walk and it needs silence to do it.</li>
+      <li>No earphones. Same route every day — familiarity means less decision-making, more mental quiet.</li>
+      <li>This is not wasted time. This is consolidation time wearing walking shoes.</li>
+    </ul>
+  </div>
+  <div class="env-card">
+    <div class="env-t">Your study space — one fixed corner</div>
+    <ul class="env-list">
+      <li>Same spot, every session. Your brain learns to switch into focus mode the moment you sit there — it's called context-dependent memory. Use it.</li>
+      <li>Phone physically leaves the room. Not silent. Not face-down. Out of the room during every study block.</li>
+      <li>One small notebook always beside you for intruding thoughts — write them, don't chase them. This is the most powerful focus tool for an overthinking mind.</li>
+      <li>Natural light if possible. Sunlight in the morning regulates your cortisol curve and keeps you awake without caffeine.</li>
+    </ul>
+  </div></section></div>
+
+<div id="page-alone" class="page"><section>
+  <div class="sec-label">On being completely alone in this</div>
+  <h2 class="sec-h">No one in your corner</h2>
+  <p class="sec-p">You said it yourself: nobody's story fits. So stop trying to fit one. Here's what your situation actually is.</p>
+
+  <div class="nobody-box" style="margin-top:0;">
+    <div class="nobody-q">Carrying it alone.</div>
+    <p class="nobody-p">Every time you opened up, you got blamed instead of heard. So you stopped. You learned to carry it — the relationship, the pressure, the shifting house, the Arjuna backlog — all of it, inside, alone. That is not weakness. That is survival. And it built something in you that people with support systems often never develop: the ability to function without anyone's validation.</p>
+  </div>
+
+  <div class="spider-block" style="margin-top:1.5rem;">
+    <div class="spider-q">"No one can know how hard I've tried."</div>
+    <div class="spider-note">That's Spider-Man. That's also you. The effort nobody sees, the days you showed up when you had every reason not to, the fact that you're here — reading this, still trying — when most people would have fully given up. That counts. Even if no one knows.</div>
+  </div>
+
+  <div class="alone-wrap" style="margin-top:1.5rem;">
+    <div class="alone-t">About your chachu.</div>
+    <p class="alone-p">He doesn't know what you're going through. You don't talk about this stuff. That's okay — not every relationship needs to carry your weight. But he's clearly someone who matters to you, someone whose life means something to you. Let that be enough. You don't need him to know. You just need to remember why his example landed on you in the first place.</p>
+  </div>
+
+  <div class="alone-wrap" style="margin-top:1rem;">
+    <div class="alone-t">About not remembering a peak moment.</div>
+    <p class="alone-p">You don't remember a time when you felt genuinely capable. That's not because you've never been capable — it's because you've been carrying too much for too long for any single moment to feel clean enough to remember as a win. The first peak moment is still ahead of you. That's not sad. That's actually the most open position you can be in — nothing to live up to, nothing to protect. Just forward.</p>
+  </div>
+</section></div>
+
+<div id="page-rules" class="page"><section><div class="sec-label">Not suggestions</div>
+  <h2 class="sec-h">The 10 rules</h2>
+  <p class="sec-p">Every one of these is backed by science or by the experience of people who failed JEE by ignoring exactly this. Don't break them.</p>
+  <ul class="rule-list">
+    <li class="rule-item"><div class="rule-n">01</div><div class="rule-body"><div class="rule-t">Phone leaves the room during every study block</div><div class="rule-d">Not silent. Not face-down. Out of the room. Notifications during learning prevent memory formation — your hippocampus literally cannot consolidate under interruption.</div></div></li>
+    <li class="rule-item"><div class="rule-n">02</div><div class="rule-body"><div class="rule-t">DPP same day as the lecture. Always.</div><div class="rule-d">A lecture without DPP is 60% wasted. The struggle of solving is the mechanism of learning. Watching without solving is entertainment wearing the costume of study.</div></div></li>
+    <li class="rule-item"><div class="rule-n">03</div><div class="rule-body"><div class="rule-t">No Arjuna lecture sits unwatched for more than 24 hours</div><div class="rule-d">Backlog is the silent killer. One missed day becomes one missed week becomes "I'll start fresh." There is no fresh start. There is only today.</div></div></li>
+    <li class="rule-item"><div class="rule-n">04</div><div class="rule-body"><div class="rule-t">Sleep 9:30 PM — wake 5:00 AM — every single day</div><div class="rule-d">The pressure in your brain? That's what irregular sleep and unprocessed stress does to a person. Consistent sleep times are the single highest-leverage habit in this entire plan.</div></div></li>
+    <li class="rule-item"><div class="rule-n">05</div><div class="rule-body"><div class="rule-t">Write intruding thoughts on paper — never chase them</div><div class="rule-d">When a thought pulls you away mid-study — write it down and return. This tells your brain "noted, we'll handle it later" so it stops competing with your focus for airtime.</div></div></li>
+    <li class="rule-item"><div class="rule-n">06</div><div class="rule-body"><div class="rule-t">Move your body every single day</div><div class="rule-d">Surya Namaskar or a walk. Movement raises BDNF — literally a protein that grows your brain's learning capacity. You are not a brain in a jar. The body carries the mind.</div></div></li>
+    <li class="rule-item"><div class="rule-n">07</div><div class="rule-body"><div class="rule-t">Watch Arjuna at 1.25× max — pause, write, understand</div><div class="rule-d">Faster feels productive. It isn't. Pause when you don't understand. Write every concept in your own words. Passive watching at 2× is expensive noise.</div></div></li>
+    <li class="rule-item"><div class="rule-n">08</div><div class="rule-body"><div class="rule-t">Solve every problem by hand — never read solutions first</div><div class="rule-d">Reading solutions feels like studying. It is not. Your hand must move, your brain must struggle — or the concept does not encode. Struggle is the mechanism, not the obstacle.</div></div></li>
+    <li class="rule-item"><div class="rule-n">09</div><div class="rule-body"><div class="rule-t">No social media before 6 PM</div><div class="rule-d">Morning scrolling hijacks your dopamine baseline and makes studying feel unrewarding for hours. Your morning dopamine is your most valuable academic resource. Protect it like it is.</div></div></li>
+    <li class="rule-item"><div class="rule-n">10</div><div class="rule-body"><div class="rule-t">Write one thing you did well — every night before sleeping</div><div class="rule-d">You rarely feel proud of yourself. This habit rebuilds that — one small, honest proof per day that you showed up. Over 90 days, it becomes the foundation of a different kind of self-belief.</div></div></li>
+  </ul></section></div>
+
+<div id="page-tracker" class="page"><section><div class="sec-label">Accountability — just you and the record</div>
+  <h2 class="sec-h">Weekly tracker</h2>
+  <p class="sec-p">Click a day to mark it done. No one sees this but you. That's the point.</p>
+  <div class="tracker-row" id="tGrid"></div>
+  <div style="display:flex;align-items:center;gap:4px;margin-top:8px;">
+    <div class="tracker-meta" id="tMeta">0 of 7 days done this week</div>
+    <div class="tracker-reset" onclick="resetT()">· reset week</div>
+  </div>
+<hr class="rule" style="margin:2.5rem 0;">
+<div class="daycounter">
+  <div class="dc-num" id="daysSince">0</div>
+  <div class="dc-text">
+    <div class="dc-label">Days since you started this</div>
+    <div class="dc-sub">Set your start date once — it stays. Even one day is proof you began.</div>
+  </div>
+</div>
+<div style="display:flex;gap:10px;align-items:center;margin-bottom:1.5rem;">
+  <label style="font-size:12px;color:var(--ink2);">Start date:</label>
+  <input type="date" id="startDate" style="font-size:12px;padding:5px 10px;border:1px solid var(--rule);border-radius:5px;background:var(--paper2);color:var(--ink);font-family:'Inter',sans-serif;" onchange="saveStart()">
+</div>
+
+<div class="quote-wrap">
+  <div class="quote-line"></div>
+  <div class="quote-t">"Karmanye vadhikaraste ma phaleshu kadachana."</div>
+  <div class="quote-s">Bhagavad Gita 2:47 &nbsp;—&nbsp; Do the work. Don't negotiate with the result.</div>
+</div>
+
+<div class="today-box">
+  <div class="today-label">Tonight's only task</div>
+  <div class="today-grid">
+    <div class="today-item"><div class="today-l">Tonight</div><div class="today-v">Set alarm</div><div class="today-sub">5:00 AM tomorrow</div></div>
+    <div class="today-item"><div class="today-l">Tonight</div><div class="today-v">Sleep 9:30</div><div class="today-sub">No screens after 8:30</div></div>
+    <div class="today-item"><div class="today-l">Tomorrow</div><div class="today-v">1 lecture</div><div class="today-sub">Then 1 DPP. That's it.</div></div>
+    <div class="today-item"><div class="today-l">The target</div><div class="today-v" style="color:var(--acc);">IIT Bombay</div><div class="today-sub">90 days from now</div></div>
+  </div>
+</div>
+</section></div>
+
+</div>
+</div>
+</div>
+<script>
+// ── PAGE NAVIGATION ──
+function go(page, el) {
+  // hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  // show target
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('on');
+  // update sidebar
+  document.querySelectorAll('.sb-item').forEach(b => b.classList.remove('on'));
+  if (el) {
+    el.classList.add('on');
+  } else {
+    const match = document.querySelector('.sb-item[data-page="' + page + '"]');
+    if (match) match.classList.add('on');
+  }
+  // update mobile select
+  const sel = document.getElementById('mobileSelect');
+  if (sel) sel.value = page;
+  // scroll to top
+  const mainEl = document.querySelector('.main');
+  if (mainEl) mainEl.scrollTo(0, 0);
+  else window.scrollTo(0, 0);
+  // planner hook
+  if (page === 'planner') setTimeout(plRender, 50);
+  // ref button visibility
+  const refBtn = document.getElementById('refBtn');
+  if (refBtn) refBtn.classList.toggle('hidden', page !== 'planner');
+}
+
+// ── MOOD ──
+const MOODS = {"empty":"Empty is okay. It means you've been running on nothing for too long — not that you're broken. Open the planner. Pick the first slot. That's it. One slot.","anxious":"Anxiety is your brain trying to protect you — it's just bad at timing. Write down the one thing making you most anxious right now. Then close it. Then open one lecture. The doing is the only thing that dissolves anxiety.","angry":"Good. Anger has energy in it. Don't waste it on scrolling — redirect it. Open the priority list. Find chapter 01. Start there.","okay":"Okay is enough. Okay is actually the best state to study in. Open the planner. Start the first block. Don't overthink it.","ready":"Then go. Right now. Close this page. Open Arjuna. Set a 25-minute timer. You don't need this when you're ready — you need the lecture."};
+function setMood(m) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('on'));
+  if (event && event.target) event.target.classList.add('on');
+  const el = document.getElementById('moodMsg');
+  if (el) el.textContent = MOODS[m] || '';
+}
+
+// ── DAYS LEFT COUNTER ──
+(function() {
+  const exam = new Date('2026-01-15');
+  const today = new Date();
+  const diff = Math.ceil((exam - today) / (1000*60*60*24));
+  const el = document.getElementById('daysLeft');
+  if (el) el.textContent = diff > 0 ? diff : '0';
+})();
+
+// ── DAY COUNTER (days since start) ──
+function saveStart() {
+  const val = document.getElementById('startDate').value;
+  try { localStorage.setItem('jeeStart', val); } catch(e) {}
+  updateDaySince(val);
+}
+function updateDaySince(val) {
+  if (!val) return;
+  const start = new Date(val);
+  const today = new Date();
+  const diff = Math.max(0, Math.ceil((today - start) / (1000*60*60*24)));
+  const el = document.getElementById('daysSince');
+  if (el) el.textContent = diff;
+}
+(function() {
+  let saved = '';
+  try { saved = localStorage.getItem('jeeStart') || ''; } catch(e) {}
+  if (saved) {
+    const inp = document.getElementById('startDate');
+    if (inp) inp.value = saved;
+    updateDaySince(saved);
+  }
+})();
+
+// ── WEEKLY DAY TABS ──
+function sd(day, btn) {
+  document.querySelectorAll('.dp').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b => b.classList.remove('on'));
+  const el = document.getElementById(day);
+  if (el) el.classList.add('on');
+  if (btn) btn.classList.add('on');
+}
+
+// ── TRACKER ──
+const DAY_NAMES = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+let done = [];
+try { done = JSON.parse(localStorage.getItem('wt') || '[]'); } catch(e) {}
+function renderT() {
+  const g = document.getElementById('tGrid');
+  if (!g) return;
+  g.innerHTML = '';
+  DAY_NAMES.forEach((d, i) => {
+    const el = document.createElement('div');
+    el.className = 'tday' + (done.includes(i) ? ' done' : '');
+    el.innerHTML = '<div class="tday-n">' + d + '</div><div class="tday-v">' + (done.includes(i) ? '✓' : (i+1)) + '</div>';
+    el.onclick = () => {
+      done.includes(i) ? done.splice(done.indexOf(i),1) : done.push(i);
+      try { localStorage.setItem('wt', JSON.stringify(done)); } catch(e) {}
+      renderT();
+    };
+    g.appendChild(el);
+  });
+  const meta = document.getElementById('tMeta');
+  if (meta) meta.textContent = done.length + ' of 7 days done this week';
+}
+function resetT() {
+  done = [];
+  try { localStorage.setItem('wt', JSON.stringify(done)); } catch(e) {}
+  renderT();
+}
+
+// ── REFERENCE POPUP ──
+function openRef()  { const o = document.getElementById('refOverlay'); if(o) o.classList.add('on'); }
+function closeRef() { const o = document.getElementById('refOverlay'); if(o) o.classList.remove('on'); }
+function closeRefOutside(e) { if (e.target === document.getElementById('refOverlay')) closeRef(); }
+
+// ── PLANNER ──
+let plTimerInterval = null;
+let plTimerStart = null;
+let plTimerTag = '';
+let plWeekOffset = 0;
+
+function plTodayKey() {
+  return 'plt_' + new Date().toISOString().split('T')[0];
+}
+function plDateKey(date) {
+  return 'plt_' + date.toISOString().split('T')[0];
+}
+function plLoadLog(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) { return []; }
+}
+function plSaveLog(key, log) {
+  try {
+    localStorage.setItem(key, JSON.stringify(log));
+    // register date
+    let dates = JSON.parse(localStorage.getItem('plt_dates') || '[]');
+    const d = key.replace('plt_','');
+    if (!dates.includes(d)) { dates.unshift(d); localStorage.setItem('plt_dates', JSON.stringify(dates)); }
+  } catch(e) {}
+}
+
+function plSetTimerTag(tag) {
+  plTimerTag = plTimerTag === tag ? '' : tag;
+  document.querySelectorAll('.pl-ttag').forEach(b => b.classList.remove('on'));
+  if (plTimerTag) {
+    const btn = document.getElementById('plTTag' + plTimerTag.charAt(0).toUpperCase() + plTimerTag.slice(1));
+    if (btn) btn.classList.add('on');
+  }
+}
+
+function plSaveRunningState() {
+  if (!plTimerStart) {
+    try { localStorage.removeItem('plt_running'); } catch(e) {}
+    return;
+  }
+  try {
+    localStorage.setItem('plt_running', JSON.stringify({
+      start: plTimerStart,
+      label: (document.getElementById('plTimerLabel') || {}).value || '',
+      tag: plTimerTag
+    }));
+  } catch(e) {}
+}
+
+function plRestoreRunningState() {
+  try {
+    const raw = localStorage.getItem('plt_running');
+    if (!raw) return;
+    const state = JSON.parse(raw);
+    if (!state || !state.start) return;
+    // restore
+    plTimerStart = state.start;
+    plTimerTag = state.tag || '';
+    const labelEl = document.getElementById('plTimerLabel');
+    if (labelEl) labelEl.value = state.label || '';
+    if (plTimerTag) {
+      const btn = document.getElementById('plTTag' + plTimerTag.charAt(0).toUpperCase() + plTimerTag.slice(1));
+      if (btn) btn.classList.add('on');
+    }
+    const startBtn = document.getElementById('plStartBtn');
+    const disp = document.getElementById('plTimerDisplay');
+    if (startBtn) { startBtn.textContent = 'Stop'; startBtn.classList.add('running'); }
+    if (disp) disp.classList.add('running');
+    // start tick
+    plTimerInterval = setInterval(() => {
+      const elapsed = Date.now() - plTimerStart;
+      const h = Math.floor(elapsed/3600000);
+      const m = Math.floor((elapsed%3600000)/60000);
+      const s = Math.floor((elapsed%60000)/1000);
+      const d = document.getElementById('plTimerDisplay');
+      if (d) d.textContent = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+      plSaveRunningState();
+    }, 1000);
+  } catch(e) {}
+}
+
+function plStartStop() {
+  const btn = document.getElementById('plStartBtn');
+  const disp = document.getElementById('plTimerDisplay');
+  if (!plTimerStart) {
+    // START
+    plTimerStart = Date.now();
+    btn.textContent = 'Stop';
+    btn.classList.add('running');
+    disp.classList.add('running');
+    plSaveRunningState();
+    plTimerInterval = setInterval(() => {
+      const elapsed = Date.now() - plTimerStart;
+      const h = Math.floor(elapsed/3600000);
+      const m = Math.floor((elapsed%3600000)/60000);
+      const s = Math.floor((elapsed%60000)/1000);
+      disp.textContent =
+        String(h).padStart(2,'0') + ':' +
+        String(m).padStart(2,'0') + ':' +
+        String(s).padStart(2,'0');
+      plSaveRunningState();
+    }, 1000);
+  } else {
+    // STOP
+    clearInterval(plTimerInterval);
+    plTimerInterval = null;
+    const elapsed = Date.now() - plTimerStart;
+    const label = (document.getElementById('plTimerLabel').value || '').trim() || 'Untitled';
+    const startTime = new Date(plTimerStart);
+    const endTime = new Date();
+    const entry = {
+      label,
+      tag: plTimerTag,
+      start: plTimerStart,
+      end: Date.now(),
+      startStr: plFmtTime(startTime),
+      endStr: plFmtTime(endTime),
+      dur: elapsed
+    };
+    const key = plDateKey(startTime);
+    const log = plLoadLog(key);
+    log.push(entry);
+    plSaveLog(key, log);
+    // clear running state
+    try { localStorage.removeItem('plt_running'); } catch(e) {}
+    // reset UI
+    plTimerStart = null;
+    btn.textContent = 'Start';
+    btn.classList.remove('running');
+    disp.classList.remove('running');
+    disp.textContent = '00:00:00';
+    document.getElementById('plTimerLabel').value = '';
+    plTimerTag = '';
+    document.querySelectorAll('.pl-ttag').forEach(b => b.classList.remove('on'));
+    plRenderLog();
+    plUpdateAnalysis();
+  }
+}
+
+function plFmtTime(d) {
+  let h = d.getHours(), m = d.getMinutes();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return h + ':' + String(m).padStart(2,'0') + ' ' + ampm;
+}
+
+function plFmtDur(ms) {
+  const totalSec = Math.round(ms/1000);
+  const h = Math.floor(totalSec/3600);
+  const m = Math.floor((totalSec%3600)/60);
+  const s = totalSec % 60;
+  if (h > 0) return h + 'h ' + m + 'm';
+  if (m > 0) return m + 'm ' + s + 's';
+  return s + 's';
+}
+
+function plRenderLog() {
+  const el = document.getElementById('plLog');
+  if (!el) return;
+  const dateEl = document.getElementById('plLogDate');
+  const today = new Date();
+  if (dateEl) dateEl.textContent = today.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+  const key = plTodayKey();
+  const log = plLoadLog(key);
+  el.innerHTML = '';
+  if (!log.length) {
+    el.innerHTML = '<div class="pl-log-empty">Nothing logged yet today. Hit Start to begin.</div>';
+    return;
+  }
+  [...log].reverse().forEach((entry, ri) => {
+    const i = log.length - 1 - ri;
+    const tagClass = entry.tag ? 'et-' + entry.tag : 'et-other';
+    const tagLabel = entry.tag ? entry.tag : 'other';
+    const row = document.createElement('div');
+    row.className = 'pl-entry';
+    row.innerHTML =
+      '<div class="pl-entry-time">' + entry.startStr + '<br>' + entry.endStr + '</div>' +
+      '<div class="pl-entry-dur">' + plFmtDur(entry.dur) + '</div>' +
+      '<div class="pl-entry-label">' + entry.label.replace(/</g,'&lt;') + '</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;">' +
+        '<span class="pl-entry-tag ' + tagClass + '">' + tagLabel + '</span>' +
+        '<button class="pl-entry-del" onclick="plDeleteEntry(' + i + ')" title="Delete">×</button>' +
+      '</div>';
+    el.appendChild(row);
+  });
+}
+
+function plDeleteEntry(i) {
+  const key = plTodayKey();
+  const log = plLoadLog(key);
+  log.splice(i, 1);
+  plSaveLog(key, log);
+  plRenderLog();
+  plUpdateAnalysis();
+}
+
+function plClearToday() {
+  if (!confirm('Clear all entries for today?')) return;
+  try { localStorage.removeItem(plTodayKey()); } catch(e) {}
+  plRenderLog();
+  plUpdateAnalysis();
+}
+
+function plUpdateAnalysis() {
+  const barsEl = document.getElementById('plBars');
+  const subEl  = document.getElementById('plAnalysisSub');
+  const noteEl = document.getElementById('plAnalysisNote');
+  if (!barsEl) return;
+  const log = plLoadLog(plTodayKey());
+  if (!log.length) {
+    barsEl.innerHTML = '';
+    if (subEl) subEl.textContent = 'Start tracking to see analysis';
+    if (noteEl) noteEl.textContent = '';
+    return;
+  }
+  let study=0, sleep=0, waste=0, other=0;
+  log.forEach(e => {
+    if (e.tag==='study') study+=e.dur;
+    else if (e.tag==='sleep') sleep+=e.dur;
+    else if (e.tag==='waste') waste+=e.dur;
+    else other+=e.dur;
+  });
+  const total = study+sleep+waste+other;
+  const fmt = ms => {
+    const h=Math.floor(ms/3600000), m=Math.floor((ms%3600000)/60000);
+    return h>0 ? h+'h '+(m?m+'m':'') : m+'m';
+  };
+  const segs = [
+    {label:'📚 Studying',  val:study, color:'#2b4a8a', bg:'#e8edf5'},
+    {label:'😴 Sleep',     val:sleep, color:'#5a2b7a', bg:'#f2edf5'},
+    {label:'📵 Time waste',val:waste, color:'#ba7517', bg:'#faeeda'},
+    {label:'⬜ Other',     val:other, color:'#9a9890', bg:'#efece5'},
+  ];
+  barsEl.innerHTML='';
+  segs.forEach(seg => {
+    if (!seg.val) return;
+    const pct = Math.round((seg.val/total)*100);
+    const div = document.createElement('div');
+    div.className='pl-bar-row';
+    div.innerHTML=
+      '<div class="pl-bar-label">'+seg.label+'</div>'+
+      '<div class="pl-bar-track"><div class="pl-bar-fill" style="width:'+pct+'%;background:'+seg.color+'"></div></div>'+
+      '<div class="pl-bar-val">'+fmt(seg.val)+'</div>';
+    barsEl.appendChild(div);
+  });
+  if (subEl) subEl.textContent = fmt(total)+' tracked today';
+  const studyH=study/3600000, wasteH=waste/3600000;
+  let note='';
+  if (studyH>=8) note='Solid day. '+fmt(study)+' of actual work — this is what it takes.';
+  else if (studyH>=5) note=fmt(study)+' of study today. Good — push for 8+ tomorrow.';
+  else if (studyH>0) note='Only '+fmt(study)+' of study today. Tomorrow open Arjuna first thing.';
+  else note='No study logged yet. The day is not over.';
+  if (wasteH>2) note+=' '+fmt(waste)+' lost to distraction — that is '+Math.round(wasteH)+' lectures gone.';
+  if (noteEl) noteEl.textContent=note;
+}
+
+// week nav + archive
+function plWeekStartDate(offset) {
+  const d = new Date();
+  const mon = new Date(d);
+  mon.setDate(d.getDate() - (d.getDay()===0?6:d.getDay()-1) + offset*7);
+  mon.setHours(0,0,0,0);
+  return mon;
+}
+function plWeekLabelStr(offset) {
+  if (offset===0) return 'This week';
+  if (offset===-1) return 'Last week';
+  const d=plWeekStartDate(offset), e=new Date(d); e.setDate(d.getDate()+6);
+  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' – '+e.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+}
+function plPrev() { plWeekOffset--; plRenderArchive(); const l=document.getElementById('plWeekLabel'); if(l) l.textContent=plWeekLabelStr(plWeekOffset); }
+function plNext() { plWeekOffset++; plRenderArchive(); const l=document.getElementById('plWeekLabel'); if(l) l.textContent=plWeekLabelStr(plWeekOffset); }
+
+function plToggleArchive() {
+  const el=document.getElementById('plArchive');
+  const txt=document.getElementById('plArcToggleTxt');
+  if (!el) return;
+  if (el.style.display==='none') {
+    el.style.display='block';
+    if(txt) txt.textContent='Hide past days ↑';
+    plRenderArchive();
+  } else {
+    el.style.display='none';
+    if(txt) txt.textContent='View past days ↓';
+  }
+}
+
+function plRenderArchive() {
+  const el=document.getElementById('plArchive');
+  if (!el||el.style.display==='none') return;
+  const mon=plWeekStartDate(plWeekOffset);
+  const days=[];
+  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);days.push(d);}
+  el.innerHTML='';
+  const todayStr=new Date().toISOString().split('T')[0];
+  days.forEach(d => {
+    const key='plt_'+d.toISOString().split('T')[0];
+    const log=plLoadLog(key);
+    const dateStr=d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+    const isToday=d.toISOString().split('T')[0]===todayStr;
+    let total=0,study=0;
+    log.forEach(e=>{total+=e.dur;if(e.tag==='study')study+=e.dur;});
+    const card=document.createElement('div');
+    card.className='pl-arc-week';
+    let bodyHtml='';
+    if (log.length) {
+      [...log].reverse().forEach(e=>{
+        const tc=e.tag?'et-'+e.tag:'et-other';
+        bodyHtml+='<div class="pl-entry" style="margin-bottom:3px;">'+
+          '<div class="pl-entry-time">'+e.startStr+'<br>'+e.endStr+'</div>'+
+          '<div class="pl-entry-dur">'+plFmtDur(e.dur)+'</div>'+
+          '<div class="pl-entry-label">'+e.label.replace(/</g,'&lt;')+'</div>'+
+          '<span class="pl-entry-tag '+tc+'">'+(e.tag||'other')+'</span>'+
+          '</div>';
+      });
+    } else {
+      bodyHtml='<div style="font-size:12px;color:var(--ink3);padding:4px 0;">'+(isToday?'Today — tracking in progress':'No entries logged.')+'</div>';
+    }
+    const totalFmt=total?plFmtDur(total):'—';
+    const studyFmt=study?plFmtDur(study):'—';
+    card.innerHTML=
+      '<div class="pl-arc-header" onclick="this.nextSibling.classList.toggle(\'arc-open\')">'+
+        '<div class="pl-arc-title">'+dateStr+(isToday?' (today)':'')+'</div>'+
+        '<div class="pl-arc-meta">'+studyFmt+' study · '+totalFmt+' total</div>'+
+      '</div>'+
+      '<div class="pl-arc-body" style="padding:10px 14px;">'+bodyHtml+'</div>';
+    el.appendChild(card);
+  });
+}
+
+function plRender() {
+  plRestoreRunningState();
+  plRenderLog();
+  plUpdateAnalysis();
+  const l=document.getElementById('plWeekLabel');
+  if(l) l.textContent=plWeekLabelStr(plWeekOffset);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  renderT();
+});
+</script>
+
+<!-- REFERENCE POPUP BUTTON -->
+<button class="ref-btn hidden" id="refBtn" onclick="openRef()" title="See suggested schedule">?</button>
+
+<!-- REFERENCE OVERLAY -->
+<div class="ref-overlay" id="refOverlay" onclick="closeRefOutside(event)">
+  <div class="ref-panel">
+    <div class="ref-panel-head">
+      <div class="ref-panel-title">Suggested daily schedule</div>
+      <button class="ref-close" onclick="closeRef()">✕</button>
+    </div>
+    <div class="ref-panel-body">
+      <div class="ref-row"><div class="ref-time">5:35–7:35</div><div class="ref-badge"><span class="tag t-lec">Lec 1</span></div><div><div class="ref-t">PW Arjuna — Physics or Maths</div><div class="ref-d">1.25× max. Write in your own words.</div></div></div>
+      <div class="ref-row"><div class="ref-time">7:35–9:00</div><div class="ref-badge"><span class="tag t-phy">DPP</span></div><div><div class="ref-t">DPP — same topic, same day</div><div class="ref-d">Every question. Hand on paper.</div></div></div>
+      <div class="ref-row"><div class="ref-time">9:00–9:30</div><div class="ref-badge"><span class="tag t-rev">Break</span></div><div><div class="ref-t">Breakfast — no screens</div><div class="ref-d">Eat. Walk. Protect this window.</div></div></div>
+      <div class="ref-row"><div class="ref-time">9:30–11:30</div><div class="ref-badge"><span class="tag t-lec">Lec 2</span></div><div><div class="ref-t">PW Arjuna — Chemistry</div><div class="ref-d">Different subject. Interleaving = better retention.</div></div></div>
+      <div class="ref-row"><div class="ref-time">11:30–1:00</div><div class="ref-badge"><span class="tag t-che">DPP</span></div><div><div class="ref-t">DPP — same topic, same day</div><div class="ref-d">Timed. Understand every mistake.</div></div></div>
+      <div class="ref-row"><div class="ref-time">1:00–2:00</div><div class="ref-badge"><span class="tag t-rev">Rest</span></div><div><div class="ref-t">Lunch + 20-min nap</div><div class="ref-d">Set an alarm. Back at 2 PM sharp.</div></div></div>
+      <div class="ref-row"><div class="ref-time">2:00–4:00</div><div class="ref-badge"><span class="tag t-mat">Solve</span></div><div><div class="ref-t">Deep problem solving</div><div class="ref-d">20–25 JEE problems. No lecture here.</div></div></div>
+      <div class="ref-row"><div class="ref-time">4:00–4:30</div><div class="ref-badge"><span class="tag t-rev">Move</span></div><div><div class="ref-t">Surya Namaskar × 12 or walk</div><div class="ref-d">Non-negotiable. Resets evening focus.</div></div></div>
+      <div class="ref-row"><div class="ref-time">4:30–6:30</div><div class="ref-badge"><span class="tag t-lec">Lec 3</span></div><div><div class="ref-t">PW Arjuna — 3rd subject or backlog</div><div class="ref-d">No lecture &gt; 24 hours old. DPP after.</div></div></div>
+      <div class="ref-row"><div class="ref-time">6:30–8:00</div><div class="ref-badge"><span class="tag t-rev">Revise</span></div><div><div class="ref-t">Active recall + PYQs</div><div class="ref-d">Close notes. Write. Then check. Then PYQs.</div></div></div>
+      <div class="ref-row"><div class="ref-time">8:00–9:30</div><div class="ref-badge"><span class="tag t-rest">Sleep</span></div><div><div class="ref-t">Dinner + night journal + sleep</div><div class="ref-d">No screens after 8:30. Sleep 9:30 PM.</div></div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

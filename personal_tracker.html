@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Samaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#101114;--bg2:#17191d;--bg3:#202329;--bg4:#292d34;
+  --text:#f1eee8;--text2:#aaa49a;--text3:#736f68;
+  --border:#2b2d32;--border2:#3a3d44;
+  --indigo:#c27d38;--indigo2:#a9662c;
+  --violet:#7c8f62;--green:#5f9f72;--amber:#d59a3b;
+  --blue:#5c8fa6;--red:#d06455;--pink:#ba6f84;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+
+/* ── LAYOUT ── */
+.app{display:flex;height:100vh;overflow:hidden;}
+.sidebar{width:220px;flex-shrink:0;background:#141518;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:1.25rem 0.75rem;gap:0.25rem;overflow-y:auto;}
+.main{flex:1;overflow-y:auto;padding:2rem;}
+
+/* ── SIDEBAR ── */
+.sb-brand{font-size:1.125rem;font-weight:700;padding:0.5rem 0.75rem 1.25rem;color:var(--text);}
+.sb-label{font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text3);padding:0.5rem 0.75rem 0.25rem;}
+.sb-btn{display:flex;align-items:center;gap:0.625rem;padding:0.625rem 0.75rem;
+  border-radius:8px;border:none;background:transparent;color:var(--text2);
+  cursor:pointer;font-size:0.875rem;font-weight:500;width:100%;text-align:left;
+  transition:all 0.15s;}
+.sb-btn:hover{background:var(--bg3);color:var(--text);}
+.sb-btn.active{background:#25211c;color:var(--text);box-shadow:inset 3px 0 0 var(--indigo);}
+.sb-icon{font-size:1rem;width:20px;text-align:center;}
+.sb-sep{height:1px;background:var(--border);margin:0.5rem 0;}
+
+/* ── PAGES ── */
+.page{display:none;}.page.active{display:block;}
+.page-title{font-size:1.5rem;font-weight:700;margin-bottom:0.25rem;}
+.page-sub{font-size:0.875rem;color:var(--text2);margin-bottom:1.75rem;}
+
+/* ── CARD ── */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin-bottom:1.25rem;}
+.card-sm{padding:1rem 1.25rem;}
+.card-title{font-size:1rem;font-weight:600;margin-bottom:1rem;}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+
+/* ── TIMER ── */
+.timer-wrap{text-align:center;padding:2rem 1.5rem;}
+.timer-time{font-size:5rem;font-weight:700;font-variant-numeric:tabular-nums;
+  letter-spacing:-0.02em;color:var(--text);line-height:1;margin-bottom:0.5rem;transition:color 0.3s;}
+.timer-time.running{color:#e0b071;}
+.timer-time.paused{color:var(--amber);}
+.timer-status{font-size:0.875rem;color:var(--text3);margin-bottom:1.75rem;min-height:1.4rem;}
+.activity-field{width:100%;max-width:420px;padding:0.75rem 1rem;
+  background:var(--bg3);border:1px solid var(--border2);border-radius:8px;
+  color:var(--text);font-size:1rem;text-align:center;margin-bottom:1.25rem;outline:none;}
+.activity-field:focus{border-color:var(--indigo);}
+.activity-field::placeholder{color:var(--text3);}
+.cats{display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.5rem;}
+.cat{padding:0.5rem 1rem;border-radius:20px;border:1px solid var(--border2);
+  background:var(--bg3);color:var(--text2);cursor:pointer;
+  font-size:0.8125rem;font-weight:500;transition:all 0.15s;}
+.cat:hover{border-color:var(--indigo);color:var(--text);}
+.cat.sel{color:white;border-color:transparent;}
+.cat.sel[data-c="work"]{background:var(--indigo);}
+.cat.sel[data-c="coding"]{background:var(--violet);}
+.cat.sel[data-c="exercise"]{background:var(--green);}
+.cat.sel[data-c="social"]{background:var(--amber);}
+.cat.sel[data-c="school"]{background:var(--blue);}
+.cat.sel[data-c="break"]{background:#0891b2;}
+.cat.sel[data-c="waste"]{background:var(--red);}
+.cat.sel[data-c="other"]{background:var(--text3);}
+.timer-btns{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;}
+.tbtn{padding:0.875rem 2rem;border-radius:10px;border:none;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.tbtn-start{background:var(--indigo);color:#17120d;}
+.tbtn-start:hover{background:var(--indigo2);}
+.tbtn-start.running{background:var(--red);}
+.tbtn-pause{background:var(--bg3);border:1px solid var(--border2);color:var(--text);}
+.tbtn-pause:hover{background:var(--bg4);}
+.tbtn-break{background:#1c3028;border:1px solid #315847;color:#9be0b5;}
+.tbtn-break:hover{background:#244034;}
+.tbtn-break.running{background:var(--green);border-color:var(--green);color:white;}
+
+/* ── TODAY STATS ROW ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.25rem;}
+.stat-box{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;}
+.stat-val{font-size:1.75rem;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:0.25rem;}
+.stat-lbl{font-size:0.75rem;color:var(--text2);text-transform:uppercase;letter-spacing:0.06em;}
+
+/* ── LOG ── */
+.log-empty{text-align:center;color:var(--text3);padding:2rem;font-size:0.875rem;}
+.log-entry{display:grid;grid-template-columns:110px 70px 70px 1fr auto auto;
+  gap:0.75rem;align-items:center;padding:0.75rem;
+  border-radius:8px;transition:background 0.15s;}
+.log-entry:hover{background:var(--bg3);}
+.le-time{font-size:0.75rem;color:var(--text3);font-variant-numeric:tabular-nums;}
+.le-dur{font-size:0.875rem;font-weight:600;font-variant-numeric:tabular-nums;}
+.le-span{font-size:0.75rem;color:var(--text2);font-variant-numeric:tabular-nums;}
+.le-label{font-size:0.875rem;color:var(--text);}
+.le-cat{padding:0.2rem 0.625rem;border-radius:12px;font-size:0.7rem;font-weight:600;text-transform:uppercase;white-space:nowrap;}
+.lc-work{background:rgba(99,102,241,.2);color:#a5b4fc;}
+.lc-coding{background:rgba(139,92,246,.2);color:#c4b5fd;}
+.lc-exercise{background:rgba(16,185,129,.2);color:#6ee7b7;}
+.lc-social{background:rgba(245,158,11,.2);color:#fcd34d;}
+.lc-school{background:rgba(59,130,246,.2);color:#93c5fd;}
+.lc-break{background:rgba(8,145,178,.2);color:#67e8f9;}
+.lc-waste{background:rgba(239,68,68,.2);color:#fca5a5;}
+.lc-other{background:rgba(92,99,128,.2);color:#9da3b8;}
+.le-del{background:none;border:none;color:var(--text3);cursor:pointer;font-size:1.1rem;padding:0.25rem;border-radius:4px;transition:color 0.15s;}
+.le-del:hover{color:var(--red);}
+.le-edit{background:none;border:none;color:var(--text3);cursor:pointer;font-size:.8125rem;padding:.25rem .45rem;border-radius:4px;transition:all .15s;}
+.le-edit:hover{background:var(--bg4);color:var(--text);}
+
+/* ── PROGRESS BAR ── */
+.prog-wrap{margin-bottom:0.75rem;}
+.prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.375rem;}
+.prog-name{font-size:0.875rem;color:var(--text2);}
+.prog-val{font-size:0.875rem;font-weight:500;font-variant-numeric:tabular-nums;}
+.prog-bar{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:4px;transition:width 0.4s;}
+
+/* ── CHART ── */
+.chart-row{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.625rem;}
+.chart-lbl{font-size:0.8125rem;color:var(--text2);width:80px;flex-shrink:0;}
+.chart-track{flex:1;height:22px;background:var(--bg3);border-radius:4px;overflow:hidden;}
+.chart-fill{height:100%;border-radius:4px;display:flex;align-items:center;
+  justify-content:flex-end;padding-right:0.5rem;font-size:0.7rem;font-weight:600;color:white;transition:width 0.4s;}
+.chart-time{font-size:0.8125rem;color:var(--text);min-width:55px;text-align:right;font-variant-numeric:tabular-nums;}
+
+/* ── STREAK ── */
+.streak-hero{background:#26231e;border:1px solid #3d352b;
+  border-radius:8px;padding:1.5rem;text-align:center;margin-bottom:1rem;}
+.streak-num{font-size:4rem;font-weight:700;color:white;line-height:1;}
+.streak-lbl{font-size:0.9rem;color:rgba(255,255,255,.85);margin-top:0.5rem;}
+
+/* ── GOALS ── */
+.goal-row{display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg3);border-radius:8px;margin-bottom:0.75rem;}
+.goal-info{flex:1;}
+.goal-name{font-weight:600;font-size:0.9375rem;margin-bottom:0.25rem;}
+.goal-meta{font-size:0.8125rem;color:var(--text2);font-variant-numeric:tabular-nums;}
+.goal-badge{padding:0.375rem 0.875rem;border-radius:6px;font-size:0.8125rem;font-weight:600;white-space:nowrap;}
+.gb-done{background:var(--green);color:white;}
+.gb-going{background:var(--amber);color:white;}
+.gb-miss{background:var(--red);color:white;}
+
+/* ── MODAL ── */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:center;justify-content:center;}
+.modal.open{display:flex;}
+.modal-box{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:2rem;width:90%;max-width:440px;}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.modal-title{font-size:1.25rem;font-weight:700;}
+.modal-close{background:none;border:none;color:var(--text3);font-size:1.5rem;cursor:pointer;line-height:1;}
+.modal-close:hover{color:var(--text);}
+.field-group{margin-bottom:1rem;}
+.field-label{display:block;font-size:0.875rem;font-weight:500;color:var(--text2);margin-bottom:0.375rem;}
+.field-input{width:100%;padding:0.75rem;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:8px;color:var(--text);font-size:0.9375rem;outline:none;}
+.field-input:focus{border-color:var(--indigo);}
+select.field-input{cursor:pointer;}
+
+/* ── BUTTONS ── */
+.btn{padding:0.5rem 1rem;border-radius:7px;border:1px solid var(--border2);
+  background:var(--bg3);color:var(--text);cursor:pointer;font-size:0.875rem;font-weight:500;transition:all 0.15s;}
+.btn:hover{background:var(--bg4);border-color:var(--indigo);}
+.btn-prim{background:var(--indigo);border-color:var(--indigo);color:white;}
+.btn-prim:hover{background:var(--indigo2);}
+.btn-danger{background:var(--red);border-color:var(--red);color:white;}
+.btn-danger:hover{background:#dc2626;}
+.btn-block{width:100%;}
+.btn-sm{padding:0.375rem 0.75rem;font-size:0.8125rem;}
+
+/* ── HEADER ── */
+.page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.75rem;}
+.hdr-actions{display:flex;gap:0.5rem;flex-wrap:wrap;}
+
+/* ── WEEK GRID ── */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:0.5rem;margin-bottom:1rem;}
+.week-day{background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  padding:0.75rem 0.25rem;text-align:center;}
+.week-day.today{border-color:var(--indigo);}
+.week-day.has-data{background:var(--bg4);}
+.wd-name{font-size:0.65rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:0.25rem;}
+.wd-date{font-size:0.8125rem;font-weight:600;color:var(--text);margin-bottom:0.25rem;}
+.wd-time{font-size:0.7rem;color:var(--indigo);font-variant-numeric:tabular-nums;}
+
+/* ── NOTE ── */
+.note-box{background:#181a1e;border:1px solid var(--border);
+  border-radius:8px;padding:1rem;font-size:0.875rem;color:var(--text2);line-height:1.7;}
+.note-box strong{color:var(--indigo);}
+.insight-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.25rem;}
+.insight-box{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;}
+.insight-k{font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem;}
+.insight-v{font-size:1.2rem;font-weight:700;font-variant-numeric:tabular-nums;}
+.insight-sub{font-size:.78rem;color:var(--text2);margin-top:.2rem;}
+.save-pill{display:inline-flex;align-items:center;gap:.45rem;margin-top:.75rem;padding:.35rem .65rem;border:1px solid var(--border2);
+  border-radius:999px;background:#15171a;color:var(--text2);font-size:.75rem;font-weight:500;}
+.save-dot{width:.45rem;height:.45rem;border-radius:999px;background:var(--green);box-shadow:0 0 0 3px rgba(95,159,114,.12);}
+.save-pill.warn .save-dot{background:var(--amber);box-shadow:0 0 0 3px rgba(213,154,59,.12);}
+.save-pill.bad .save-dot{background:var(--red);box-shadow:0 0 0 3px rgba(208,100,85,.12);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .app{flex-direction:column;}
+  .sidebar{width:100%;height:auto;flex-direction:row;overflow-x:auto;padding:0.5rem;gap:0.25rem;flex-wrap:nowrap;}
+  .sb-label{display:none;}.sb-sep{display:none;}
+  .sb-btn{flex-direction:column;gap:0.25rem;padding:0.5rem;font-size:0.7rem;min-width:60px;border-radius:8px;}
+  .main{padding:1rem;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .insight-grid{grid-template-columns:1fr;}
+  .timer-time{font-size:3.5rem;}
+  .week-grid{grid-template-columns:repeat(4,1fr);}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ── SIDEBAR ── -->
+<div class="sidebar">
+  <div class="sb-brand">Samaya</div>
+  <div class="sb-label">Track</div>
+  <button class="sb-btn active" onclick="nav('timer')" id="nav-timer"><span class="sb-icon">▶</span> Timer</button>
+  <button class="sb-btn" onclick="nav('today')" id="nav-today"><span class="sb-icon">•</span> Today</button>
+  <div class="sb-sep"></div>
+  <div class="sb-label">Review</div>
+  <button class="sb-btn" onclick="nav('week')" id="nav-week"><span class="sb-icon">7</span> This Week</button>
+  <button class="sb-btn" onclick="nav('history')" id="nav-history"><span class="sb-icon">≡</span> History</button>
+  <button class="sb-btn" onclick="nav('reports')" id="nav-reports"><span class="sb-icon">%</span> Reports</button>
+  <div class="sb-sep"></div>
+  <div class="sb-label">Manage</div>
+  <button class="sb-btn" onclick="nav('goals')" id="nav-goals"><span class="sb-icon">◎</span> Goals</button>
+  <button class="sb-btn" onclick="nav('streak')" id="nav-streak"><span class="sb-icon">↑</span> Streak</button>
+  <div class="sb-sep"></div>
+  <button class="sb-btn" onclick="exportJSON()"><span class="sb-icon">↓</span> Export</button>
+  <button class="sb-btn" onclick="triggerImport()"><span class="sb-icon">↑</span> Import</button>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+<!-- TIMER PAGE -->
+<div class="page active" id="page-timer">
+  <div class="page-title">Now</div>
+  <div class="page-sub">Start once. Close the tab if you need to; elapsed time is rebuilt when you come back.</div>
+
+  <div class="card">
+    <div class="timer-wrap">
+      <div class="timer-time" id="timerDisplay">00:00:00</div>
+      <div class="timer-status" id="timerStatus">Ready to start</div>
+
+      <input type="text" class="activity-field" id="activityInput" placeholder="What are you working on? (optional)">
+
+      <div class="cats" id="catRow">
+        <button class="cat" data-c="work"    onclick="pickCat(this)">Work</button>
+        <button class="cat" data-c="coding"  onclick="pickCat(this)">Coding</button>
+        <button class="cat" data-c="school"  onclick="pickCat(this)">School</button>
+        <button class="cat" data-c="exercise"onclick="pickCat(this)">Exercise</button>
+        <button class="cat" data-c="social"  onclick="pickCat(this)">Social</button>
+        <button class="cat" data-c="break"   onclick="pickCat(this)">Break</button>
+        <button class="cat" data-c="waste"   onclick="pickCat(this)">Waste</button>
+        <button class="cat" data-c="other"   onclick="pickCat(this)">Other</button>
+      </div>
+
+      <div class="timer-btns">
+        <button class="tbtn tbtn-start" id="startBtn" onclick="toggleTimer()">▶ Start</button>
+        <button class="tbtn tbtn-pause" id="pauseBtn" onclick="togglePause()" style="display:none">⏸ Pause</button>
+        <button class="tbtn tbtn-break" id="breakBtn" onclick="toggleBreak()" style="display:none">Break</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>Saved locally:</strong> Sessions, goals, and the active timer are written to this browser.
+    If the tab is closed, the app stores the start time and rebuilds the elapsed time when you reopen it.
+    The session only ends when <em>you</em> click Stop.
+    <div class="save-pill" id="saveState"><span class="save-dot"></span><span>Saved</span></div>
+  </div>
+</div>
+
+<!-- TODAY PAGE -->
+<div class="page" id="page-today">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Today</div>
+      <div class="page-sub" id="todayDateLabel"></div>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn btn-sm btn-prim" onclick="openSessionModal()">Add Session</button>
+      <button class="btn btn-sm" onclick="clearToday()">Clear Today</button>
+    </div>
+  </div>
+
+  <div class="stats-row" id="statsRow">
+    <div class="stat-box"><div class="stat-val" id="s-total">0m</div><div class="stat-lbl">Total</div></div>
+    <div class="stat-box"><div class="stat-val" id="s-prod" style="color:var(--green)">0m</div><div class="stat-lbl">Productive</div></div>
+    <div class="stat-box"><div class="stat-val" id="s-waste" style="color:var(--red)">0m</div><div class="stat-lbl">Waste</div></div>
+    <div class="stat-box"><div class="stat-val" id="s-sessions">0</div><div class="stat-lbl">Sessions</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Breakdown</div>
+    <div id="chartArea"><div class="log-empty">No data yet</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Today Insights</div>
+    <div id="todayInsights"><div class="log-empty">No data yet</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Activity Log</div>
+    </div>
+    <div id="logArea"><div class="log-empty">No sessions yet today</div></div>
+  </div>
+</div>
+
+<!-- WEEK PAGE -->
+<div class="page" id="page-week">
+  <div class="page-title">This Week</div>
+  <div class="page-sub" id="weekRangeLabel"></div>
+
+  <div class="week-grid" id="weekGrid"></div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Weekly Progress</div>
+      <div id="weekPctLabel" style="font-size:.875rem;color:var(--text2)"></div>
+    </div>
+    <div id="weekGoalProg"></div>
+    <div id="weekChart" style="margin-top:1rem;"></div>
+  </div>
+</div>
+
+<!-- HISTORY PAGE -->
+<div class="page" id="page-history">
+  <div class="page-header">
+    <div>
+      <div class="page-title">History</div>
+      <div class="page-sub">All your tracked sessions</div>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn btn-sm btn-prim" onclick="openSessionModal()">Add Session</button>
+      <button class="btn btn-sm btn-danger" onclick="clearAllData()">Clear All Data</button>
+    </div>
+  </div>
+  <div class="card" id="historyArea"><div class="log-empty">No history yet</div></div>
+</div>
+
+<!-- REPORTS PAGE -->
+<div class="page" id="page-reports">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Reports</div>
+      <div class="page-sub">Patterns, totals, and where your time is going</div>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn btn-sm" onclick="exportCSV()">Export CSV</button>
+    </div>
+  </div>
+  <div class="insight-grid" id="reportInsights"></div>
+  <div class="card">
+    <div class="card-title">Category Totals</div>
+    <div id="reportCategories"><div class="log-empty">No data yet</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Daily Totals</div>
+    <div id="reportDays"><div class="log-empty">No data yet</div></div>
+  </div>
+</div>
+
+<!-- GOALS PAGE -->
+<div class="page" id="page-goals">
+  <div class="page-title">Goals</div>
+  <div class="page-sub">Set your daily and weekly targets</div>
+  <div class="card" style="max-width:440px;">
+    <div class="field-group">
+      <label class="field-label">Daily Productive Hours Goal</label>
+      <input type="number" class="field-input" id="g-daily" min="1" max="24" value="8">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Weekly Productive Hours Goal</label>
+      <input type="number" class="field-input" id="g-weekly" min="1" max="168" value="40">
+    </div>
+    <button class="btn btn-prim btn-block" onclick="saveGoals()" style="margin-top:.5rem">Save Goals</button>
+  </div>
+  <div class="card" id="goalProgress"><div class="log-empty">No data yet</div></div>
+</div>
+
+<!-- STREAK PAGE -->
+<div class="page" id="page-streak">
+  <div class="page-title">Streak</div>
+  <div class="page-sub">Consecutive days with tracked sessions</div>
+  <div class="streak-hero">
+    <div class="streak-num" id="streakNum">0</div>
+    <div class="streak-lbl">Current streak (days)</div>
+  </div>
+  <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat-box"><div class="stat-val" id="streakBest">0</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-box"><div class="stat-val" id="streakTotal">0</div><div class="stat-lbl">Total Days</div></div>
+    <div class="stat-box"><div class="stat-val" id="streakWeek">0</div><div class="stat-lbl">This Week</div></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- IMPORT input -->
+<input type="file" id="fileInput" accept=".json" style="display:none" onchange="handleImport(event)">
+
+<!-- SESSION MODAL -->
+<div class="modal" id="sessionModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title" id="sessionModalTitle">Add Session</div>
+      <button class="modal-close" onclick="closeSessionModal()">&times;</button>
+    </div>
+    <input type="hidden" id="session-id">
+    <div class="field-group">
+      <label class="field-label">Activity</label>
+      <input class="field-input" id="session-activity" type="text" placeholder="What did you do?">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Category</label>
+      <select class="field-input" id="session-category">
+        <option value="work">Work</option>
+        <option value="coding">Coding</option>
+        <option value="school">School</option>
+        <option value="exercise">Exercise</option>
+        <option value="social">Social</option>
+        <option value="break">Break</option>
+        <option value="waste">Waste</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Date</label>
+      <input class="field-input" id="session-date" type="date">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Start time</label>
+      <input class="field-input" id="session-start" type="time">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Duration minutes</label>
+      <input class="field-input" id="session-minutes" type="number" min="1" step="1">
+    </div>
+    <button class="btn btn-prim btn-block" onclick="saveSessionFromModal()">Save Session</button>
+  </div>
+</div>
+
+<script>
+// ── DATA ────────────────────────────────────────────
+const STORE = 'tracker_v3';
+const STORE_KEYS = ['tracker_v3','tracker_v2','tracker_v1','personal_tracker','my_tracker'];
+const LAST_SAVE_KEY = `${STORE}_last_saved`;
+const ACTIVE_PAGE_KEY = `${STORE}_active_page`;
+
+function freshData(){
+  return {
+  sessions: [],      // {id, startISO, endISO, duration, category, activity}
+  goals:    { daily: 8, weekly: 40 },
+  streak:   { current: 0, best: 0, totalDays: 0, lastDate: null },
+  timer:    null     // {startISO, pausedSecs, category, activity, paused, pauseStartISO}
+  };
+}
+
+let D = freshData();
+
+function save() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(D));
+    localStorage.setItem(LAST_SAVE_KEY, new Date().toISOString());
+    setSaveState('Saved', 'ok');
+    return true;
+  } catch(e) {
+    setSaveState('Could not save', 'bad');
+    return false;
+  }
+}
+function load() {
+  try {
+    let best = null;
+    let bestKey = null;
+    for(const key of STORE_KEYS){
+      const raw = localStorage.getItem(key);
+      if(!raw) continue;
+      const parsed = normalizeData(JSON.parse(raw));
+      if(!best || dataWeight(parsed) > dataWeight(best)){
+        best = parsed;
+        bestKey = key;
+      }
+    }
+    if(best){
+      D = best;
+      if(bestKey !== STORE) save();
+    }
+  } catch(e) {}
+}
+
+function normalizeData(data){
+  const base = freshData();
+  const merged = Object.assign(base, data || {});
+  merged.sessions = Array.isArray(merged.sessions) ? merged.sessions.filter(Boolean) : [];
+  merged.goals = Object.assign(freshData().goals, merged.goals || {});
+  merged.streak = Object.assign(freshData().streak, merged.streak || {});
+  merged.timer = merged.timer && merged.timer.startISO ? merged.timer : null;
+  return merged;
+}
+
+function dataWeight(data){
+  return (data.sessions?.length || 0) * 10 + (data.timer ? 5 : 0) + (data.streak?.totalDays || 0);
+}
+
+function setSaveState(text, tone='ok'){
+  const el = document.getElementById('saveState');
+  if(!el) return;
+  el.className = `save-pill ${tone === 'warn' ? 'warn' : tone === 'bad' ? 'bad' : ''}`.trim();
+  el.querySelector('span:last-child').textContent = text;
+}
+
+// ── HELPERS ─────────────────────────────────────────
+function pad(n){ return String(n).padStart(2,'0'); }
+function fmtTimer(sec){
+  const h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+  return `${pad(h)}:${pad(m)}:${pad(s)}`;
+}
+function fmtTime(sec){
+  const h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60);
+  if(h>0) return `${h}h ${m}m`;
+  if(m>0) return `${m}m`;
+  return `${sec}s`;
+}
+function dateInputValue(date){ return date.toISOString().slice(0,10); }
+function timeInputValue(date){ return `${pad(date.getHours())}:${pad(date.getMinutes())}`; }
+function todayStr(){ return new Date().toDateString(); }
+function dateStr(iso){ return new Date(iso).toDateString(); }
+function timeStr(iso){ return new Date(iso).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}); }
+function timeRange(s){ return `${timeStr(s.startISO)} - ${timeStr(s.endISO)}`; }
+function esc(value){
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[ch]));
+}
+function sessionsOnDate(d){ return D.sessions.filter(s=>dateStr(s.endISO)===d); }
+function todaySessions(){ return sessionsOnDate(todayStr()); }
+function weekSessions(){
+  const now=new Date(), ws=new Date(now);
+  ws.setDate(now.getDate()-now.getDay()); ws.setHours(0,0,0,0);
+  return D.sessions.filter(s=>new Date(s.endISO)>=ws);
+}
+function dayKey(iso){ return new Date(iso).toISOString().slice(0,10); }
+const PRODUCTIVE = ['work','coding','school','exercise'];
+function prodSecs(list){ return list.filter(s=>PRODUCTIVE.includes(s.category)).reduce((a,s)=>a+s.duration,0); }
+function totalSecs(list){ return list.reduce((a,s)=>a+s.duration,0); }
+function spanSecs(s){ return Math.max(s.duration || 0, s.spanDuration || Math.floor((new Date(s.endISO)-new Date(s.startISO))/1000) || 0); }
+function breakSecs(s){ return Math.max(0, s.breakDuration || 0); }
+function pausedSecs(s){ return Math.max(0, s.pausedDuration || Math.max(0, spanSecs(s) - (s.duration || 0) - breakSecs(s))); }
+function spanTotalSecs(list){ return list.reduce((a,s)=>a+spanSecs(s),0); }
+function breakTotalSecs(list){ return list.reduce((a,s)=>a+breakSecs(s),0); }
+function pausedTotalSecs(list){ return list.reduce((a,s)=>a+pausedSecs(s),0); }
+const CAT_COLOR = {
+  work:'#6366f1',coding:'#8b5cf6',exercise:'#10b981',
+  social:'#f59e0b',school:'#3b82f6',break:'#0891b2',waste:'#ef4444',other:'#5c6380'
+};
+
+// ── TIMER ────────────────────────────────────────────
+let tickID = null;
+let selectedCat = null;
+
+function pickCat(el){
+  selectedCat = el.dataset.c;
+  document.querySelectorAll('.cat').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  if(D.timer){
+    D.timer.category = selectedCat;
+    save();
+  }
+}
+
+function liveElapsed(){
+  if(!D.timer) return 0;
+  const t = D.timer;
+  const base = t.pausedSecs || 0;
+  if(t.paused) return base;
+  const now = Date.now();
+  const started = new Date(t.startISO).getTime() + base*1000;
+  return base + Math.floor((now - new Date(t.startISO).getTime()) / 1000) - base;
+  // simpler:
+}
+
+function calcElapsed(){
+  if(!D.timer) return 0;
+  const t = D.timer;
+  if(t.paused){
+    return t.pausedSecs || 0;
+  }
+  const sinceStart = Math.floor((Date.now() - new Date(t.startISO).getTime()) / 1000);
+  return sinceStart; // pausedSecs already subtracted via pauseStartISO below
+}
+
+function migrateTimerShape(){
+  if(!D.timer) return 0;
+  const t = D.timer;
+  if(t.mode) return;
+  const existingElapsed = (() => {
+    if(t.paused) return Math.max(0, t.pausedSecs || 0);
+    const runningMs = Date.now() - new Date(t.startISO).getTime();
+    return Math.max(0, Math.floor(runningMs/1000) - (t.pauseOffset||0));
+  })();
+  t.activeSecs = existingElapsed;
+  t.breakSecs = t.breakSecs || 0;
+  t.pausedSecs = t.paused ? 0 : (t.pausedSecs || 0);
+  t.mode = t.paused ? 'paused' : 'running';
+  t.modeStartISO = new Date().toISOString();
+  t.pausedFrom = 'running';
+}
+
+function secondsSince(iso){
+  return Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+}
+
+function addCurrentModeTime(){
+  if(!D.timer) return;
+  migrateTimerShape();
+  const t = D.timer;
+  const delta = secondsSince(t.modeStartISO);
+  if(t.mode === 'running') t.activeSecs = (t.activeSecs || 0) + delta;
+  if(t.mode === 'break') t.breakSecs = (t.breakSecs || 0) + delta;
+  if(t.mode === 'paused') t.pausedSecs = (t.pausedSecs || 0) + delta;
+  t.modeStartISO = new Date().toISOString();
+}
+
+function getElapsed(){
+  if(!D.timer) return 0;
+  migrateTimerShape();
+  const t = D.timer;
+  let active = t.activeSecs || 0;
+  if(t.mode === 'running') active += secondsSince(t.modeStartISO);
+  return Math.max(0, active);
+}
+
+function getBreakElapsed(){
+  if(!D.timer) return 0;
+  migrateTimerShape();
+  const t = D.timer;
+  let value = t.breakSecs || 0;
+  if(t.mode === 'break') value += secondsSince(t.modeStartISO);
+  return Math.max(0, value);
+}
+
+function getPausedElapsed(){
+  if(!D.timer) return 0;
+  migrateTimerShape();
+  const t = D.timer;
+  let value = t.pausedSecs || 0;
+  if(t.mode === 'paused') value += secondsSince(t.modeStartISO);
+  return Math.max(0, value);
+}
+
+function getSpanElapsed(){
+  if(!D.timer) return 0;
+  return Math.max(0, Math.floor((Date.now() - new Date(D.timer.startISO).getTime()) / 1000));
+}
+
+function getTimerMode(){
+  if(!D.timer) return null;
+  migrateTimerShape();
+  return D.timer.mode || 'running';
+}
+
+function updateTimerStatus(){
+  if(!D.timer) return;
+  const mode = getTimerMode();
+  const active = fmtTimer(getElapsed());
+  const span = fmtTime(getSpanElapsed());
+  const brk = getBreakElapsed();
+  const paused = getPausedElapsed();
+  let prefix = `Tracking: ${D.timer.activity}`;
+  if(mode === 'break') prefix = `On break: ${D.timer.activity}`;
+  if(mode === 'paused') prefix = `Paused: ${D.timer.activity}`;
+  document.getElementById('timerStatus').textContent =
+    `${prefix} · active ${active} · span ${span}${brk ? ` · break ${fmtTime(brk)}` : ''}${paused ? ` · paused ${fmtTime(paused)}` : ''}`;
+}
+
+function updateTimerButtons(){
+  const mode = getTimerMode();
+  const pauseBtn = document.getElementById('pauseBtn');
+  const breakBtn = document.getElementById('breakBtn');
+  pauseBtn.textContent = mode === 'paused' ? '▶ Resume' : '⏸ Pause';
+  breakBtn.textContent = mode === 'break' ? 'End Break' : 'Break';
+  breakBtn.className = mode === 'break' ? 'tbtn tbtn-break running' : 'tbtn tbtn-break';
+}
+
+function askShutdownGap(session){
+  const gap = pausedSecs(session);
+  if(gap < 15*60) return session;
+  if(confirm(`This session has ${fmtTime(gap)} paused/untracked time. Count it as break time instead?`)){
+    session.breakDuration = (session.breakDuration || 0) + gap;
+    session.pausedDuration = 0;
+  }
+  return session;
+}
+
+function startTick(){
+  if(tickID) clearInterval(tickID);
+  tickID = setInterval(()=>{
+    if(!D.timer) return;
+    const el = getElapsed();
+    const disp = document.getElementById('timerDisplay');
+    disp.textContent = fmtTimer(el);
+    const mode = getTimerMode();
+    disp.className = mode === 'paused' ? 'timer-time paused' : 'timer-time running';
+    updateTimerStatus();
+    updateTimerButtons();
+  }, 500);
+}
+
+function stopTick(){ if(tickID){ clearInterval(tickID); tickID=null; } }
+
+function toggleTimer(){
+  const btn = document.getElementById('startBtn');
+  if(!D.timer){
+    // ── START ──
+    if(!selectedCat){ alert('Pick a category first!'); return; }
+    const activity = document.getElementById('activityInput').value.trim() || selectedCat;
+    D.timer = {
+      startISO: new Date().toISOString(),
+      activeSecs: 0,
+      breakSecs: 0,
+      pausedSecs: 0,
+      category: selectedCat,
+      activity: activity,
+      mode: 'running',
+      modeStartISO: new Date().toISOString(),
+      pausedFrom: null
+    };
+    save();
+    btn.textContent = '■ Stop';
+    btn.className = 'tbtn tbtn-start running';
+    document.getElementById('pauseBtn').style.display = '';
+    document.getElementById('breakBtn').style.display = '';
+    updateTimerStatus();
+    updateTimerButtons();
+    startTick();
+    notify('Timer Started', `Tracking: ${activity}`);
+  } else {
+    // ── STOP ──
+    if(!confirm('Stop the timer and save this session?')) return;
+    const elapsed = getElapsed();
+    if(elapsed > 0){
+      let session = {
+        id: Date.now(),
+        startISO: D.timer.startISO,
+        endISO: new Date().toISOString(),
+        duration: elapsed,
+        spanDuration: getSpanElapsed(),
+        breakDuration: getBreakElapsed(),
+        pausedDuration: getPausedElapsed(),
+        category: D.timer.category,
+        activity: D.timer.activity
+      };
+      session = askShutdownGap(session);
+      D.sessions.push(session);
+      notify('Session Saved', `${fmtTime(elapsed)} of ${session.category}`);
+    }
+    D.timer = null;
+    save();
+    stopTick();
+    resetTimerUI();
+    updateAllPages();
+    checkStreak();
+  }
+}
+
+function togglePause(){
+  if(!D.timer) return;
+  const pb = document.getElementById('pauseBtn');
+  const disp = document.getElementById('timerDisplay');
+  const mode = getTimerMode();
+  if(mode !== 'paused'){
+    addCurrentModeTime();
+    D.timer.pausedFrom = mode;
+    D.timer.mode = 'paused';
+    D.timer.modeStartISO = new Date().toISOString();
+    save();
+    pb.textContent = '▶ Resume';
+    disp.className = 'timer-time paused';
+    updateTimerStatus();
+  } else {
+    addCurrentModeTime();
+    D.timer.mode = D.timer.pausedFrom || 'running';
+    D.timer.pausedFrom = null;
+    D.timer.modeStartISO = new Date().toISOString();
+    save();
+    pb.textContent = '⏸ Pause';
+    disp.className = 'timer-time running';
+    updateTimerStatus();
+  }
+  updateTimerButtons();
+}
+
+function toggleBreak(){
+  if(!D.timer) return;
+  const mode = getTimerMode();
+  if(mode === 'paused'){
+    alert('Resume first, then start a break.');
+    return;
+  }
+  addCurrentModeTime();
+  D.timer.mode = mode === 'break' ? 'running' : 'break';
+  D.timer.modeStartISO = new Date().toISOString();
+  save();
+  updateTimerStatus();
+  updateTimerButtons();
+}
+
+function resetTimerUI(){
+  document.getElementById('timerDisplay').textContent = '00:00:00';
+  document.getElementById('timerDisplay').className = 'timer-time';
+  document.getElementById('timerStatus').textContent = 'Ready to start';
+  document.getElementById('startBtn').textContent = '▶ Start';
+  document.getElementById('startBtn').className = 'tbtn tbtn-start';
+  document.getElementById('pauseBtn').style.display = 'none';
+  document.getElementById('pauseBtn').textContent = '⏸ Pause';
+  document.getElementById('breakBtn').style.display = 'none';
+  document.getElementById('breakBtn').textContent = 'Break';
+  document.getElementById('breakBtn').className = 'tbtn tbtn-break';
+  document.getElementById('activityInput').value = '';
+  selectedCat = null;
+  document.querySelectorAll('.cat').forEach(b=>b.classList.remove('sel'));
+}
+
+// Resume timer if it was running when page was closed
+function resumeTimerIfNeeded(){
+  if(!D.timer) return;
+  migrateTimerShape();
+  const elapsed = getElapsed();
+  const disp = document.getElementById('timerDisplay');
+  disp.textContent = fmtTimer(elapsed);
+  document.getElementById('startBtn').textContent = '■ Stop';
+  document.getElementById('startBtn').className = 'tbtn tbtn-start running';
+  document.getElementById('pauseBtn').style.display = '';
+  document.getElementById('breakBtn').style.display = '';
+  updateTimerStatus();
+  updateTimerButtons();
+  disp.className = getTimerMode() === 'paused' ? 'timer-time paused' : 'timer-time running';
+  // Pre-select category
+  selectedCat = D.timer.category;
+  const catEl = document.querySelector(`.cat[data-c="${selectedCat}"]`);
+  if(catEl){ catEl.classList.add('sel'); }
+  document.getElementById('activityInput').value = D.timer.activity || '';
+  startTick();
+  setSaveState(`Resumed from ${new Date(D.timer.startISO).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}`, 'warn');
+}
+
+function persistRunningTimerDetails(){
+  if(!D.timer) return;
+  const activity = document.getElementById('activityInput').value.trim() || D.timer.category;
+  D.timer.activity = activity;
+  save();
+}
+
+// ── NAVIGATION ───────────────────────────────────────
+function nav(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const navBtn = document.getElementById('nav-'+page);
+  if(navBtn) navBtn.classList.add('active');
+  try { localStorage.setItem(ACTIVE_PAGE_KEY, page); } catch(e) {}
+  renderPage(page);
+}
+
+function renderPage(page){
+  if(page==='today') renderToday();
+  if(page==='week')  renderWeek();
+  if(page==='history') renderHistory();
+  if(page==='reports') renderReports();
+  if(page==='goals') renderGoals();
+  if(page==='streak') renderStreak();
+}
+
+function updateAllPages(){
+  renderToday();
+  renderWeek();
+  renderHistory();
+  renderReports();
+  renderGoals();
+  renderStreak();
+}
+
+// ── TODAY ─────────────────────────────────────────────
+function renderToday(){
+  const sessions = todaySessions();
+  const now = new Date();
+  document.getElementById('todayDateLabel').textContent = now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+
+  const total  = totalSecs(sessions);
+  const prod   = prodSecs(sessions);
+  const waste  = sessions.filter(s=>s.category==='waste').reduce((a,s)=>a+s.duration,0);
+
+  document.getElementById('s-total').textContent    = fmtTime(total);
+  document.getElementById('s-prod').textContent     = fmtTime(prod);
+  document.getElementById('s-waste').textContent    = fmtTime(waste);
+  document.getElementById('s-sessions').textContent = sessions.length;
+
+  // Chart
+  const cats = {};
+  sessions.forEach(s=>{ cats[s.category]=(cats[s.category]||0)+s.duration; });
+  const chartArea = document.getElementById('chartArea');
+  if(Object.keys(cats).length===0){
+    chartArea.innerHTML='<div class="log-empty">No data yet</div>'; 
+  } else {
+    const max = Math.max(...Object.values(cats));
+    chartArea.innerHTML = Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([cat,sec])=>`
+      <div class="chart-row">
+        <div class="chart-lbl">${esc(cat)}</div>
+        <div class="chart-track">
+          <div class="chart-fill" style="width:${(sec/max*100).toFixed(0)}%;background:${CAT_COLOR[cat]||'#666'}">
+            ${Math.round(sec/total*100)}%
+          </div>
+        </div>
+        <div class="chart-time">${fmtTime(sec)}</div>
+      </div>`).join('');
+  }
+
+  // Log
+  const logArea = document.getElementById('logArea');
+  renderTodayInsights(sessions);
+  if(sessions.length===0){ logArea.innerHTML='<div class="log-empty">No sessions yet today</div>'; return; }
+  logArea.innerHTML = [...sessions].reverse().map(s=>`
+    <div class="log-entry">
+      <div class="le-time">${timeRange(s)}</div>
+      <div class="le-dur">${fmtTime(s.duration)}</div>
+      <div class="le-span">${fmtTime(spanSecs(s))} span</div>
+      <div class="le-label">${esc(s.activity)}</div>
+      <div class="le-cat lc-${esc(s.category)}">${esc(s.category)}</div>
+      <button class="le-edit" onclick="openSessionModal(${s.id})" title="Edit">Edit</button>
+      <button class="le-del" onclick="deleteSession(${s.id})" title="Delete">&times;</button>
+    </div>`).join('');
+}
+
+function renderTodayInsights(sessions){
+  const el = document.getElementById('todayInsights');
+  if(!el) return;
+  if(sessions.length===0){ el.innerHTML='<div class="log-empty">No data yet</div>'; return; }
+  const longest = sessions.reduce((a,s)=>s.duration > a.duration ? s : a, sessions[0]);
+  const total = totalSecs(sessions);
+  const span = spanTotalSecs(sessions);
+  const brk = breakTotalSecs(sessions);
+  const paused = pausedTotalSecs(sessions);
+  const prod = prodSecs(sessions);
+  const avg = Math.round(total / sessions.length);
+  const ratio = total ? Math.round(prod / total * 100) : 0;
+  const focus = span ? Math.round(total / span * 100) : 0;
+  el.innerHTML = `
+    <div class="insight-grid">
+      <div class="insight-box"><div class="insight-k">Longest block</div><div class="insight-v">${fmtTime(longest.duration)}</div><div class="insight-sub">${esc(longest.activity)}</div></div>
+      <div class="insight-box"><div class="insight-k">Clock span</div><div class="insight-v">${fmtTime(span)}</div><div class="insight-sub">${fmtTime(brk)} break · ${fmtTime(paused)} paused</div></div>
+      <div class="insight-box"><div class="insight-k">Focus score</div><div class="insight-v">${focus}%</div><div class="insight-sub">${fmtTime(total)} active</div></div>
+      <div class="insight-box"><div class="insight-k">Productive ratio</div><div class="insight-v">${ratio}%</div><div class="insight-sub">${fmtTime(prod)} productive · avg ${fmtTime(avg)}</div></div>
+    </div>`;
+}
+
+// ── WEEK ─────────────────────────────────────────────
+function renderWeek(){
+  const now = new Date();
+  const weekStart = new Date(now);
+  weekStart.setDate(now.getDate()-now.getDay());
+  weekStart.setHours(0,0,0,0);
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekStart.getDate()+6);
+
+  document.getElementById('weekRangeLabel').textContent =
+    weekStart.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' – '+
+    weekEnd.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+
+  // Week grid
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const grid = document.getElementById('weekGrid');
+  grid.innerHTML = days.map((d,i)=>{
+    const day = new Date(weekStart);
+    day.setDate(weekStart.getDate()+i);
+    const dayStr = day.toDateString();
+    const daySess = sessionsOnDate(dayStr);
+    const secs = prodSecs(daySess);
+    const isToday = dayStr===todayStr();
+    return `<div class="week-day ${isToday?'today':''} ${daySess.length>0?'has-data':''}">
+      <div class="wd-name">${d}</div>
+      <div class="wd-date">${day.getDate()}</div>
+      <div class="wd-time">${secs>0?fmtTime(secs):'—'}</div>
+    </div>`;
+  }).join('');
+
+  // Weekly goal progress
+  const ws = weekSessions();
+  const weekProd = prodSecs(ws);
+  const goalSecs = D.goals.weekly*3600;
+  const pct = Math.min(weekProd/goalSecs*100,100).toFixed(0);
+  document.getElementById('weekPctLabel').textContent = `${pct}% of ${D.goals.weekly}h goal`;
+  document.getElementById('weekGoalProg').innerHTML = `
+    <div class="prog-row">
+      <span class="prog-name">Productive this week</span>
+      <span class="prog-val">${fmtTime(weekProd)} / ${D.goals.weekly}h</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${pct>=100?'var(--green)':'var(--indigo)'}"></div></div>`;
+
+  // Weekly chart by category
+  const cats={};
+  ws.forEach(s=>{ cats[s.category]=(cats[s.category]||0)+s.duration; });
+  const max=Object.values(cats).reduce((a,b)=>a+b,0)||1;
+  document.getElementById('weekChart').innerHTML = Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([cat,sec])=>`
+    <div class="chart-row">
+      <div class="chart-lbl">${esc(cat)}</div>
+      <div class="chart-track">
+        <div class="chart-fill" style="width:${(sec/max*100).toFixed(0)}%;background:${CAT_COLOR[cat]||'#666'}">
+          ${Math.round(sec/max*100)}%
+        </div>
+      </div>
+      <div class="chart-time">${fmtTime(sec)}</div>
+    </div>`).join('') || '<div class="log-empty">No data this week</div>';
+}
+
+// ── HISTORY ───────────────────────────────────────────
+function renderHistory(){
+  const area = document.getElementById('historyArea');
+  if(D.sessions.length===0){ area.innerHTML='<div class="log-empty">No history yet</div>'; return; }
+
+  // Group by date
+  const grouped={};
+  [...D.sessions].reverse().forEach(s=>{
+    const d=dateStr(s.endISO);
+    if(!grouped[d]) grouped[d]=[];
+    grouped[d].push(s);
+  });
+
+  area.innerHTML = Object.entries(grouped).map(([date,sessions])=>{
+    const total=totalSecs(sessions), prod=prodSecs(sessions), span=spanTotalSecs(sessions), brk=breakTotalSecs(sessions), paused=pausedTotalSecs(sessions);
+    return `<div style="margin-bottom:1.5rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:.5rem;border-bottom:1px solid var(--border);margin-bottom:.5rem">
+        <strong>${date}</strong>
+        <span style="font-size:.8125rem;color:var(--text2)">${fmtTime(total)} active · ${fmtTime(span)} span · ${fmtTime(brk)} break · ${fmtTime(paused)} paused</span>
+      </div>
+      ${sessions.map(s=>`
+        <div class="log-entry">
+          <div class="le-time">${timeRange(s)}</div>
+          <div class="le-dur">${fmtTime(s.duration)}</div>
+          <div class="le-span">${fmtTime(spanSecs(s))} span</div>
+          <div class="le-label">${esc(s.activity)}</div>
+          <div class="le-cat lc-${esc(s.category)}">${esc(s.category)}</div>
+          <button class="le-edit" onclick="openSessionModal(${s.id})" title="Edit">Edit</button>
+          <button class="le-del" onclick="deleteSession(${s.id})" title="Delete">&times;</button>
+        </div>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+function renderReports(){
+  const insightArea = document.getElementById('reportInsights');
+  const catArea = document.getElementById('reportCategories');
+  const dayArea = document.getElementById('reportDays');
+  if(!insightArea || !catArea || !dayArea) return;
+  if(D.sessions.length===0){
+    insightArea.innerHTML = '<div class="log-empty">No data yet</div>';
+    catArea.innerHTML = '<div class="log-empty">No data yet</div>';
+    dayArea.innerHTML = '<div class="log-empty">No data yet</div>';
+    return;
+  }
+
+  const total = totalSecs(D.sessions);
+  const prod = prodSecs(D.sessions);
+  const longest = D.sessions.reduce((a,s)=>s.duration > a.duration ? s : a, D.sessions[0]);
+  const byDay = {};
+  const byCat = {};
+  D.sessions.forEach(s=>{
+    const day = dayKey(s.endISO);
+    byDay[day] = (byDay[day] || 0) + s.duration;
+    byCat[s.category] = (byCat[s.category] || 0) + s.duration;
+  });
+  const dayEntries = Object.entries(byDay).sort((a,b)=>b[0].localeCompare(a[0]));
+  const bestDay = [...dayEntries].sort((a,b)=>b[1]-a[1])[0];
+  const avgDay = Math.round(total / Math.max(1, dayEntries.length));
+  const prodPct = Math.round(prod / total * 100);
+
+  insightArea.innerHTML = `
+    <div class="insight-box"><div class="insight-k">All tracked</div><div class="insight-v">${fmtTime(total)}</div><div class="insight-sub">${D.sessions.length} sessions</div></div>
+    <div class="insight-box"><div class="insight-k">Productive</div><div class="insight-v">${prodPct}%</div><div class="insight-sub">${fmtTime(prod)}</div></div>
+    <div class="insight-box"><div class="insight-k">Best day</div><div class="insight-v">${fmtTime(bestDay[1])}</div><div class="insight-sub">${new Date(bestDay[0]).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div></div>
+    <div class="insight-box"><div class="insight-k">Longest session</div><div class="insight-v">${fmtTime(longest.duration)}</div><div class="insight-sub">${esc(longest.activity)}</div></div>`;
+
+  const catMax = Math.max(...Object.values(byCat));
+  catArea.innerHTML = Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([cat,sec])=>`
+    <div class="chart-row">
+      <div class="chart-lbl">${esc(cat)}</div>
+      <div class="chart-track"><div class="chart-fill" style="width:${(sec/catMax*100).toFixed(0)}%;background:${CAT_COLOR[cat]||'#666'}">${Math.round(sec/total*100)}%</div></div>
+      <div class="chart-time">${fmtTime(sec)}</div>
+    </div>`).join('');
+
+  dayArea.innerHTML = dayEntries.slice(0,30).map(([day,sec])=>`
+    <div class="prog-row">
+      <span class="prog-name">${new Date(day).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</span>
+      <span class="prog-val">${fmtTime(sec)}</span>
+    </div>
+    <div class="prog-bar" style="margin-bottom:.7rem"><div class="prog-fill" style="width:${Math.min(100, sec/Math.max(avgDay,bestDay[1])*100).toFixed(0)}%;background:var(--indigo)"></div></div>`).join('');
+}
+
+// ── GOALS ─────────────────────────────────────────────
+function renderGoals(){
+  document.getElementById('g-daily').value  = D.goals.daily;
+  document.getElementById('g-weekly').value = D.goals.weekly;
+
+  const todSess  = todaySessions();
+  const wkSess   = weekSessions();
+  const todProd  = prodSecs(todSess);
+  const wkProd   = prodSecs(wkSess);
+  const dGoal    = D.goals.daily*3600;
+  const wGoal    = D.goals.weekly*3600;
+  const dPct     = Math.min(todProd/dGoal*100,100).toFixed(0);
+  const wPct     = Math.min(wkProd/wGoal*100,100).toFixed(0);
+
+  function badge(pct){
+    if(pct>=100) return '<span class="goal-badge gb-done">Done</span>';
+    if(pct>=50)  return '<span class="goal-badge gb-going">In Progress</span>';
+    return '<span class="goal-badge gb-miss">Not started</span>';
+  }
+
+  document.getElementById('goalProgress').innerHTML = `
+    <div class="goal-row">
+      <div class="goal-info">
+        <div class="goal-name">Daily: ${D.goals.daily}h productive</div>
+        <div class="goal-meta">${fmtTime(todProd)} done</div>
+        <div class="prog-bar" style="margin-top:.5rem">
+          <div class="prog-fill" style="width:${dPct}%;background:${dPct>=100?'var(--green)':'var(--indigo)'}"></div>
+        </div>
+      </div>
+      ${badge(dPct)}
+    </div>
+    <div class="goal-row">
+      <div class="goal-info">
+        <div class="goal-name">Weekly: ${D.goals.weekly}h productive</div>
+        <div class="goal-meta">${fmtTime(wkProd)} done this week</div>
+        <div class="prog-bar" style="margin-top:.5rem">
+          <div class="prog-fill" style="width:${wPct}%;background:${wPct>=100?'var(--green)':'var(--indigo)'}"></div>
+        </div>
+      </div>
+      ${badge(wPct)}
+    </div>`;
+}
+
+function saveGoals(){
+  D.goals.daily  = parseInt(document.getElementById('g-daily').value)||8;
+  D.goals.weekly = parseInt(document.getElementById('g-weekly').value)||40;
+  save();
+  renderGoals();
+  alert('Goals saved!');
+}
+
+// ── STREAK ────────────────────────────────────────────
+function checkStreak(){
+  rebuildStreak();
+  save();
+  renderStreak();
+}
+
+function rebuildStreak(){
+  const days = [...new Set(D.sessions.map(s=>dateStr(s.endISO)))].map(d=>new Date(d)).sort((a,b)=>a-b);
+  let best = 0, run = 0, prev = null;
+  days.forEach(day=>{
+    if(prev){
+      const diff = Math.round((day - prev) / 86400000);
+      run = diff === 1 ? run + 1 : 1;
+    } else {
+      run = 1;
+    }
+    best = Math.max(best, run);
+    prev = day;
+  });
+
+  const today = new Date(todayStr());
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate()-1);
+  const hasToday = days.some(d=>d.toDateString()===today.toDateString());
+  const hasYesterday = days.some(d=>d.toDateString()===yesterday.toDateString());
+  let current = 0;
+  if(hasToday || hasYesterday){
+    current = 1;
+    let cursor = hasToday ? today : yesterday;
+    while(true){
+      cursor = new Date(cursor);
+      cursor.setDate(cursor.getDate()-1);
+      if(days.some(d=>d.toDateString()===cursor.toDateString())) current++;
+      else break;
+    }
+  }
+
+  D.streak = {
+    current,
+    best,
+    totalDays: days.length,
+    lastDate: days.length ? days[days.length-1].toDateString() : null
+  };
+}
+
+function renderStreak(){
+  document.getElementById('streakNum').textContent  = D.streak.current;
+  document.getElementById('streakBest').textContent = D.streak.best;
+  document.getElementById('streakTotal').textContent= D.streak.totalDays||0;
+  const wkDays = new Set(weekSessions().map(s=>dateStr(s.endISO))).size;
+  document.getElementById('streakWeek').textContent = wkDays+'/7';
+}
+
+// ── SESSION ACTIONS ───────────────────────────────────
+function deleteSession(id){
+  if(!confirm('Delete this session?')) return;
+  D.sessions = D.sessions.filter(s=>s.id!==id);
+  rebuildStreak();
+  save();
+  updateAllPages();
+}
+
+function clearToday(){
+  if(!confirm('Clear all of today\'s sessions?')) return;
+  const today = todayStr();
+  D.sessions = D.sessions.filter(s=>dateStr(s.endISO)!==today);
+  rebuildStreak();
+  save();
+  updateAllPages();
+}
+
+function clearAllData(){
+  if(!confirm('Delete ALL data? This cannot be undone.')) return;
+  if(!confirm('Are you 100% sure?')) return;
+  D.sessions=[];
+  D.streak={current:0,best:0,totalDays:0,lastDate:null};
+  save();
+  updateAllPages();
+}
+
+function openSessionModal(id=null){
+  const modal = document.getElementById('sessionModal');
+  const title = document.getElementById('sessionModalTitle');
+  const now = new Date();
+  const session = id ? D.sessions.find(s=>s.id===id) : null;
+  document.getElementById('session-id').value = session ? session.id : '';
+  title.textContent = session ? 'Edit Session' : 'Add Session';
+  if(session){
+    const start = new Date(session.startISO);
+    document.getElementById('session-activity').value = session.activity || '';
+    document.getElementById('session-category').value = session.category || 'other';
+    document.getElementById('session-date').value = dateInputValue(start);
+    document.getElementById('session-start').value = timeInputValue(start);
+    document.getElementById('session-minutes').value = Math.max(1, Math.round(session.duration/60));
+  } else {
+    document.getElementById('session-activity').value = '';
+    document.getElementById('session-category').value = selectedCat || 'work';
+    document.getElementById('session-date').value = dateInputValue(now);
+    document.getElementById('session-start').value = timeInputValue(now);
+    document.getElementById('session-minutes').value = 30;
+  }
+  modal.classList.add('open');
+}
+
+function closeSessionModal(){
+  document.getElementById('sessionModal').classList.remove('open');
+}
+
+function saveSessionFromModal(){
+  const id = Number(document.getElementById('session-id').value || 0);
+  const activity = document.getElementById('session-activity').value.trim() || 'Untitled session';
+  const category = document.getElementById('session-category').value;
+  const date = document.getElementById('session-date').value;
+  const start = document.getElementById('session-start').value || '00:00';
+  const minutes = Math.max(1, parseInt(document.getElementById('session-minutes').value,10) || 1);
+  const startISO = new Date(`${date}T${start}:00`).toISOString();
+  const endISO = new Date(new Date(startISO).getTime() + minutes*60000).toISOString();
+  const session = { id: id || Date.now(), startISO, endISO, duration: minutes*60, category, activity };
+  if(id){
+    D.sessions = D.sessions.map(s=>s.id===id ? session : s);
+  } else {
+    D.sessions.push(session);
+  }
+  D.sessions.sort((a,b)=>new Date(a.endISO)-new Date(b.endISO));
+  rebuildStreak();
+  save();
+  closeSessionModal();
+  updateAllPages();
+}
+
+// ── EXPORT / IMPORT ───────────────────────────────────
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url;
+  a.download = `tracker_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  save();
+}
+
+function exportCSV(){
+  const rows = [['date','start','end','duration_minutes','category','activity']];
+  D.sessions.forEach(s=>{
+    const start = new Date(s.startISO);
+    const end = new Date(s.endISO);
+    rows.push([
+      dateInputValue(start),
+      timeInputValue(start),
+      timeInputValue(end),
+      Math.round(s.duration/60),
+      s.category,
+      s.activity
+    ]);
+  });
+  const csv = rows.map(row=>row.map(cell=>`"${String(cell ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv],{type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `samaya_sessions_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  save();
+}
+
+function triggerImport(){
+  document.getElementById('fileInput').click();
+}
+
+function handleImport(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try{
+      const imp = JSON.parse(ev.target.result);
+      if(!imp.sessions) { alert('Not a valid backup file.'); return; }
+      const existIDs = new Set(D.sessions.map(s=>s.id));
+      const newS = imp.sessions.filter(s=>!existIDs.has(s.id));
+      D.sessions = [...D.sessions,...newS];
+      if(imp.goals)  D.goals  = imp.goals;
+      if(imp.streak) D.streak.best = Math.max(D.streak.best, imp.streak.best||0);
+      save();
+      updateAllPages();
+      alert(`Import complete. Added ${newS.length} new sessions.`);
+    } catch(err){
+      alert('Could not read file. Make sure it is a valid tracker backup.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+
+// ── NOTIFICATIONS ─────────────────────────────────────
+function notify(title,body){
+  if('Notification' in window && Notification.permission==='granted'){
+    try{ new Notification(title,{body}); }catch(e){}
+  }
+}
+
+// Auto-save while a timer is open. Elapsed time is rebuilt from startISO after reload.
+setInterval(()=>{ if(D.timer) save(); }, 5000);
+window.addEventListener('beforeunload', save);
+window.addEventListener('storage', (event)=>{
+  if(event.key !== STORE || !event.newValue) return;
+  try {
+    D = normalizeData(JSON.parse(event.newValue));
+    if(D.timer) resumeTimerIfNeeded(); else resetTimerUI();
+    updateAllPages();
+    setSaveState('Synced another tab', 'warn');
+  } catch(e) {}
+});
+
+// ── INIT ─────────────────────────────────────────────
+load();
+resumeTimerIfNeeded();
+updateAllPages();
+renderToday(); // ensure Today page is preloaded even if not active
+document.getElementById('activityInput').addEventListener('input', persistRunningTimerDetails);
+try {
+  const activePage = localStorage.getItem(ACTIVE_PAGE_KEY);
+  if(activePage && document.getElementById('page-'+activePage)) nav(activePage);
+} catch(e) {}
+
+// Sync timer display when tab becomes visible again
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden) save();
+  if(!document.hidden && D.timer && !D.timer.paused){
+    document.getElementById('timerDisplay').textContent = fmtTimer(getElapsed());
+    setSaveState('Timer still running', 'warn');
+  }
+});
+</script>
+</body>
+</html>
